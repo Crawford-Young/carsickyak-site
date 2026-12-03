@@ -1,7 +1,8 @@
 @import 'tailwindcss';
+@import '@crawfordyoung/ui/styles.css';
+@import '@crawfordyoung/ui/themes/carsickyak.css';
+
+/* @import must precede every other statement or Vite (Storybook) silently drops it. */
 @config '../../tailwind.config.ts';
 @source '../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}';
 @source '../../node_modules/@crawfordyoung/ui/dist/index.mjs';
-
-@import '@crawfordyoung/ui/styles.css';
-@import '@crawfordyoung/ui/themes/carsickyak.css';
