@@ -42,6 +42,18 @@ describe('AboutPage', () => {
     expect(screen.getByText(copy.about.folk.body)).toBeInTheDocument()
   })
 
+  it('renders the about essay — every section heading and paragraph from the gated copy', () => {
+    render(<AboutPage />)
+
+    expect(copy.about.essay.length).toBeGreaterThan(0)
+    for (const section of copy.about.essay) {
+      expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeInTheDocument()
+      for (const paragraph of section.paragraphs) {
+        expect(screen.getByText(paragraph)).toBeInTheDocument()
+      }
+    }
+  })
+
   it('renders the photo band with meaningful, specific alt text', () => {
     render(<AboutPage />)
 
