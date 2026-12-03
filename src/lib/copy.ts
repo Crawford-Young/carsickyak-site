@@ -29,7 +29,7 @@ export const copy = {
     sitePointer: 'The rest of the site goes further into each part.',
     yak2peakLabel: 'yak2peak',
     yak2peak:
-      'is a challenge where I try to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. Rocket League is done (the goal was Champion; it finished at Grand Champion), and the page keeps the full ladder: done, doing and queued.',
+      'is a challenge where I try to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. The page keeps the full ladder: every game, its goal, and where each climb ended up.',
     coversLabel: 'covers',
     covers: 'is folk songs and chill: folk covers, each one linking out to YouTube.',
     aboutLabel: 'about',
