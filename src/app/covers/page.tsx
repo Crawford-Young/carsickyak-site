@@ -11,6 +11,8 @@ export const metadata: Metadata = pageMetadata({
   description: copy.meta.covers,
 })
 
+const SERIES_HEADING_ID = 'covers-series-heading'
+
 export default async function CoversPage(): Promise<React.JSX.Element> {
   const result = await getCoverVideos()
   return (
@@ -24,6 +26,16 @@ export default async function CoversPage(): Promise<React.JSX.Element> {
         {copy.covers.standing}
       </p>
       <CoverGrid videos={result.ok ? result.videos : []} loadFailed={!result.ok} />
+      <section aria-labelledby={SERIES_HEADING_ID} className="mt-20 max-w-2xl">
+        <h2 id={SERIES_HEADING_ID} className="font-serif text-2xl font-semibold tracking-tight">
+          {copy.coverNotes.seriesHeading}
+        </h2>
+        {copy.coverNotes.series.map((paragraph) => (
+          <p key={paragraph} className="text-muted-foreground mt-4 text-base leading-relaxed">
+            {paragraph}
+          </p>
+        ))}
+      </section>
     </main>
   )
 }
