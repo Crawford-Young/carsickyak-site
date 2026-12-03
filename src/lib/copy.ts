@@ -31,8 +31,7 @@ export const copy = {
     yak2peak:
       'is a challenge where I try to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. Rocket League is done (the goal was Champion; it finished at Grand Champion), and the page keeps the full ladder: done, doing and queued.',
     coversLabel: 'covers',
-    covers:
-      'is folk songs and chill: folk covers recorded live on stream, each one linking out to YouTube.',
+    covers: 'is folk songs and chill: folk covers, each one linking out to YouTube.',
     aboutLabel: 'about',
     about:
       'is the person behind CarsickYak — the ranked grinder, plus the guitar, poems and camping in the rain that happen off the sticks.',
