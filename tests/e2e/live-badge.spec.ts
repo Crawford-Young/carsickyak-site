@@ -5,6 +5,12 @@ import { copy } from '@/lib/copy'
 const POLL_INTERVAL_MS = 60_000
 const POLL_ADVANCE_MS = POLL_INTERVAL_MS + 1_000
 
+declare global {
+  interface Window {
+    livePollArmed?: boolean
+  }
+}
+
 test('GET /api/live responds 200 with a LiveStatus payload', async ({ request }) => {
   const res = await request.get('/api/live')
 
@@ -28,6 +34,15 @@ test('the badge renders a live-or-offline state on first paint', async ({ page }
 // paint stays un-mocked; only the poll-driven flip is driven here.
 test('polls /api/live and flips to the live label', async ({ page }) => {
   await page.clock.install()
+  // Registered after install(), so this wraps the clock's fake setInterval and
+  // flags the moment the badge's poll interval is scheduled.
+  await page.addInitScript((pollMs) => {
+    const schedule = window.setInterval
+    window.setInterval = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
+      if (timeout === pollMs) window.livePollArmed = true
+      return schedule(handler, timeout, ...args)
+    }) as typeof window.setInterval
+  }, POLL_INTERVAL_MS)
   await page.route('**/api/live', async (route) => {
     await route.fulfill({
       json: {
@@ -40,9 +55,12 @@ test('polls /api/live and flips to the live label', async ({ page }) => {
   })
 
   await page.goto('/')
-  // Wait for the island to hydrate (offline is the deterministic dummy-cred
-  // initial state) so its poll interval is registered before the clock advances.
   await expect(page.getByText(copy.live.offlineLabel)).toBeVisible()
+  // The offline label is server-rendered, so seeing it says nothing about
+  // hydration. Advance only once the poll interval exists: runFor() yields
+  // between fake timers, so a badge hydrating mid-advance schedules its first
+  // poll past the window and the flip never happens (#62).
+  await expect.poll(() => page.evaluate(() => window.livePollArmed)).toBe(true)
   await page.clock.runFor(POLL_ADVANCE_MS)
 
   await expect(page.getByText(copy.live.liveLabel).first()).toBeVisible()
