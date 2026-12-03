@@ -49,15 +49,18 @@ test('canonical metadata advertises the production origin, not localhost', async
 
 // AdSense site verification reads the served HTML, not a rendered DOM, so the
 // tag must be in the raw response's <head> — request.get, not page.goto.
-test('the home page head carries the AdSense account meta tag in its raw HTML', async ({
-  request,
-}) => {
-  const response = await request.get('/')
-  expect(response.status()).toBe(200)
-  const html = await response.text()
-  const head = html.slice(0, html.indexOf('</head>'))
-  expect(head).toMatch(ADSENSE_ACCOUNT_TAG)
-})
+for (const route of STATIC_ROUTES) {
+  test(`${route} head carries the AdSense account meta tag in its raw HTML`, async ({
+    request,
+  }) => {
+    const response = await request.get(route)
+    expect(response.status()).toBe(200)
+    const html = await response.text()
+    const headEnd = html.indexOf('</head>')
+    expect(headEnd).toBeGreaterThan(-1)
+    expect(html.slice(0, headEnd)).toMatch(ADSENSE_ACCOUNT_TAG)
+  })
+}
 
 // Next merges metadata shallowly, so before each page restated its own
 // openGraph every route inherited the layout's og:url and advertised the home
@@ -70,6 +73,12 @@ for (const route of STATIC_ROUTES) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected)
   })
 }
+
+test('the 404 page does not advertise any url as its own', async ({ page }) => {
+  await page.goto('/definitely-not-a-real-page')
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(0)
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
+})
 
 test('unknown paths return a real 404 status', async ({ request }) => {
   expect((await request.get('/definitely-not-a-real-page')).status()).toBe(404)
