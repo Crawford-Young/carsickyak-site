@@ -20,7 +20,7 @@ export const copy = {
   homeIntro: {
     heading: 'what happens here',
     origin:
-      'CarsickYak started as gaming. Everything in the line above came after, and the gaming stayed. The approach is the same for all of it: show up and let it play out. [OWNER: why self growth — what it means here, and how the channel got from gaming to all of this]',
+      'CarsickYak started as gaming. The music, poems, philosophy, fitness and building came after, and the gaming stayed. The approach is the same for all of it: show up and let it play out. [OWNER: why self growth — what it means here, and how the channel got from gaming to all of this]',
     twitchLabel: 'Twitch',
     stream:
       'is where the live part happens. A stream might be a yak2peak ranked climb, folk songs and chill, or a variety night. [OWNER: what a typical stream looks like, start to finish, and what is on the schedule these days] Chat has one rule: no bringing negative value — bringing others down, spamming. [OWNER: community rituals worth naming — recurring bits, channel point rewards, chat traditions]',
