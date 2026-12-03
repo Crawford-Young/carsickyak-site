@@ -10,6 +10,32 @@ export const copy = {
     headline: 'A community built on self growth.',
     subline: 'music, poems, philosophy, fitness, building apps and games — and yes, still gaming.',
   },
+  /**
+   * Home intro (AdSense content wave, 2026-12-03) — drafted for the owner to
+   * edit, not yet yak-voice gated. Facts trace to docs `carsickyak/copy/`
+   * (youtube, panels, stream-titles), `src/data/ranks.json` and approved copy
+   * above; `[OWNER: …]` marks a fact only the owner can supply. Each `*Label`
+   * is an in-text link rendered at the start of the sentence that follows it.
+   */
+  homeIntro: {
+    heading: 'what happens here',
+    origin:
+      'CarsickYak started as gaming. The music, poems, philosophy, fitness and building came after, and the gaming stayed. The approach is the same for all of it: show up and let it play out. [OWNER: why self growth — what it means here, and how the channel got from gaming to all of this]',
+    twitchLabel: 'Twitch',
+    stream:
+      "is where the live part happens. Streams there have been yak2peak ranked climbs, folk songs and chill, and variety nights; yak2peak and the folk streams are both paused. The live badge on this page shows whether I'm on right now. [OWNER: what a typical stream looks like, start to finish] Chat has one rule: no bringing negative value — bringing others down, spamming. [OWNER: community rituals worth naming — recurring bits, channel point rewards, chat traditions]",
+    sitePointer: 'The rest of the site goes further into each part.',
+    yak2peakLabel: 'yak2peak',
+    yak2peak:
+      'is a challenge to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. The page keeps the full ladder: every game, its goal, and where each climb ended up.',
+    coversLabel: 'covers',
+    covers: 'is folk songs and chill: folk covers, each one linking out to YouTube.',
+    aboutLabel: 'about',
+    about:
+      'is the person behind CarsickYak — the ranked grinder, plus the guitar, poems and camping in the rain that happen off the sticks.',
+    elsewhere:
+      'Videos land on YouTube, and the newest ones show up on this page. CarsickYak is also on TikTok, Instagram, Threads and X; the links sit at the bottom of every page.',
+  },
   live: {
     liveLabel: 'live — come hang',
     offlineLabel: 'offline — back soon',
