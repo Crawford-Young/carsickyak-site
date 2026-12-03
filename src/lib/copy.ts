@@ -84,7 +84,7 @@ export const copy = {
     seriesHeading: 'about the series',
     series: [
       'Covers are the music side of CarsickYak. The channel started as gaming and grew into the rest of who I am, and music is part of that. [OWNER: why covers — what does playing someone else’s song give you that you don’t get anywhere else?]',
-      'Folk streams on Twitch go out titled “folk songs and chill.” Streams run Monday and Wednesday 8:00–10:00PM EST, Saturday 2:00–5:00PM EST, and the occasional Tuesday or Friday (if I’m not outside touching grass). [OWNER: is there a set day for folk streams? are they running right now, or on a break?]',
+      'Folk streams on Twitch went out titled “folk songs and chill.” They’re paused.',
       'Every card links to the full video on YouTube, and each title names the song and the artist it’s by. [OWNER: how does a song make the list — one you already love, a chat request, or whatever you’re learning that week?] [OWNER: is there a song or an artist you keep meaning to get to?]',
       'I play five instruments. [OWNER: which five, and which ones show up on these covers?] I also built my own tuner app. It started as me wanting a tuner off my phone and turned into a spot to keep all my music stuff. [OWNER: how did you learn to play — lessons, by ear, at camp, something else?]',
       'This page is covers only, so originals like Paradise Falls aren’t here. The poem came first, written in summer 2024, my last summer at Camp Rockmont, about committing to the next stop in life without knowing what it is. Paradise Falls is also a real cliff-jumping spot in North Carolina. I’m terrified of heights and jumped anyway. The song came after.',

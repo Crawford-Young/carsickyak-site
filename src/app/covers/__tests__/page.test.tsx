@@ -71,6 +71,15 @@ describe('CoversPage', () => {
     }
   })
 
+  it('says the folk streams are paused and hand-writes no stream schedule', () => {
+    const series = copy.coverNotes.series.join(' ')
+
+    expect(series).toMatch(/\bpaused\b/)
+    expect(series).not.toMatch(/\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/)
+    expect(series).not.toMatch(/\bPM EST\b/)
+    expect(series).not.toMatch(/running right now|on a break/)
+  })
+
   it('renders the series section even when the feed is empty', async () => {
     getCoverVideosMock.mockResolvedValue([])
 
