@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { copy } from '@/lib/copy'
 import { YOUTUBE_CHANNEL_URL } from '@/lib/links'
-import type { VideoSummary } from '@/lib/youtube'
+import type { CoverVideosResult, VideoSummary } from '@/lib/youtube'
 
 // Mock the adapter at the module boundary: page.tsx value-imports it, and its
 // real module transitively reaches src/env.ts, which throws under happy-dom
 // (the isServer trap). Mocking here keeps the render env-free.
 const { getCoverVideosMock } = vi.hoisted(() => ({
-  getCoverVideosMock: vi.fn<() => Promise<VideoSummary[]>>(),
+  getCoverVideosMock: vi.fn<() => Promise<CoverVideosResult>>(),
 }))
 
 vi.mock('@/lib/youtube', () => ({ getCoverVideos: getCoverVideosMock }))
@@ -30,7 +30,7 @@ beforeEach(() => {
 
 describe('CoversPage', () => {
   it('renders the page title and gated intro line', async () => {
-    getCoverVideosMock.mockResolvedValue([VIDEO])
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [VIDEO] })
 
     render(await CoversPage())
 
@@ -44,7 +44,7 @@ describe('CoversPage', () => {
     ['populated', [VIDEO]],
     ['empty', []],
   ])('always renders the standing paragraph above the grid (%s feed)', async (_, videos) => {
-    getCoverVideosMock.mockResolvedValue(videos)
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos })
 
     render(await CoversPage())
 
@@ -56,7 +56,7 @@ describe('CoversPage', () => {
   })
 
   it('renders a card for each cover video from the adapter', async () => {
-    getCoverVideosMock.mockResolvedValue([VIDEO])
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [VIDEO] })
 
     render(await CoversPage())
 
@@ -66,15 +66,27 @@ describe('CoversPage', () => {
     )
   })
 
-  it('renders the quiet empty state with a channel link when the feed is empty', async () => {
-    getCoverVideosMock.mockResolvedValue([])
+  it('says there are no covers yet, with a channel link, when the fetch succeeded but is empty', async () => {
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [] })
 
     render(await CoversPage())
 
-    // The page must never read as under construction: the empty state names
-    // what happened, not a promise of future content.
-    expect(screen.getByText('No covers to show right now.')).toBeInTheDocument()
-    expect(screen.queryByText(/coming soon|up yet/i)).not.toBeInTheDocument()
+    expect(screen.getByText('No covers yet.')).toBeInTheDocument()
+    expect(screen.queryByText(/couldn.t load/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/coming soon|up yet|return|back soon/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
+      'href',
+      YOUTUBE_CHANNEL_URL,
+    )
+  })
+
+  it('says the covers could not load, with a channel link, when the fetch failed', async () => {
+    getCoverVideosMock.mockResolvedValue({ ok: false })
+
+    render(await CoversPage())
+
+    expect(screen.getByText(/Couldn.t load the covers right now\./)).toBeInTheDocument()
+    expect(screen.queryByText(/no covers yet/i)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
       'href',
       YOUTUBE_CHANNEL_URL,
@@ -82,7 +94,7 @@ describe('CoversPage', () => {
   })
 
   it('fetches cover videos from the adapter', async () => {
-    getCoverVideosMock.mockResolvedValue([VIDEO])
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [VIDEO] })
 
     await CoversPage()
 

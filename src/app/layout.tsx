@@ -9,7 +9,7 @@ import { SiteNav } from '@/components/chrome/site-nav'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { ADSENSE_ACCOUNT_META } from '@/lib/adsense'
 import { copy } from '@/lib/copy'
-import { SITE_NAME, SITE_OG_IMAGE } from '@/lib/page-metadata'
+import { SITE_NAME, SITE_OG_IMAGE, TITLE_TEMPLATE } from '@/lib/page-metadata'
 import { SITE_URL } from '@/lib/site-routes'
 
 const inter = Inter({
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_NAME,
-    template: `%s · ${SITE_NAME}`,
+    template: TITLE_TEMPLATE,
   },
   description: copy.meta.home,
   // Fallback for routes without their own metadata (e.g. not-found). Every

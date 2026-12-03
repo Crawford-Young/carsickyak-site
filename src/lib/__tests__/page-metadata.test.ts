@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { pageMetadata, SITE_NAME, SITE_OG_IMAGE } from '@/lib/page-metadata'
+import { pageMetadata, SITE_NAME, SITE_OG_IMAGE, TITLE_TEMPLATE } from '@/lib/page-metadata'
 
 describe('pageMetadata', () => {
   it('gives the home route the bare origin as canonical and og:url', () => {
@@ -42,6 +42,14 @@ describe('pageMetadata', () => {
       images: ['/og.png'],
       type: 'website',
     })
+  })
+
+  it('builds og:title with the same template the layout applies to page titles', () => {
+    const template = TITLE_TEMPLATE.replace('%s', 'about')
+    const metadata = pageMetadata({ route: '/about', title: 'about', description: 'd' })
+
+    expect(template).toBe('about · CarsickYak')
+    expect(metadata.openGraph?.title).toBe(template)
   })
 
   it('exports the shared site name and OG image for the root layout', () => {
