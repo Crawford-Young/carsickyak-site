@@ -70,7 +70,7 @@ export const copy = {
       'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
     // provisional — not yak-voice gated; user reviews at QA. Names what
     // happened (the feed failed); never promises future content.
-    empty: "The cover list didn't load this time.",
+    empty: 'No covers to show right now.',
     // provisional — not yak-voice gated; user reviews at QA
     emptyCta: 'watch the channel on YouTube',
   },

@@ -73,7 +73,7 @@ describe('CoversPage', () => {
 
     // The page must never read as under construction: the empty state names
     // what happened, not a promise of future content.
-    expect(screen.getByText("The cover list didn't load this time.")).toBeInTheDocument()
+    expect(screen.getByText('No covers to show right now.')).toBeInTheDocument()
     expect(screen.queryByText(/coming soon|up yet/i)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
       'href',
