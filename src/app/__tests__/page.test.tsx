@@ -72,4 +72,8 @@ describe('HomePage', () => {
       description: copy.meta.home,
     })
   })
+
+  it('describes the channel without publishing a stream schedule', () => {
+    expect(copy.meta.home).toBe('CarsickYak — gaming, folk covers, and self growth.')
+  })
 })

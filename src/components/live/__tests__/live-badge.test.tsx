@@ -35,7 +35,8 @@ describe('LiveBadge', () => {
 
     render(<LiveBadge initialStatus={status} />)
 
-    expect(screen.getByText(copy.live.offlineLabel)).toBeInTheDocument()
+    expect(screen.getByText('offline')).toBeInTheDocument()
+    expect(screen.queryByText(/back soon/)).not.toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 

@@ -46,7 +46,7 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
             className="border-border/60 hover:border-border rounded-lg border p-6 transition-colors"
           >
             <p className="text-muted-foreground text-xs font-medium tracking-[0.2em] uppercase">
-              {copy.yak2peakTeaser.nextUp}
+              {copy.yak2peakTeaser.queued}
             </p>
             <p className="mt-2 font-serif text-xl font-semibold">{nextQueued.game}</p>
             <p className="text-muted-foreground mt-1">
