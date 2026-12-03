@@ -30,6 +30,21 @@ describe('Yak2PeakPage', () => {
     }
   })
 
+  it('words the series as paused — no prose or status line claims a climb is live now', () => {
+    const { howItWorks, status, next } = copy.yak2peakPage
+    const prose = [
+      ...howItWorks.paragraphs,
+      status.doing('Gold', 'Diamond'),
+      status.doingUnranked('Diamond'),
+      next.lead('Valorant'),
+      next.body,
+    ].join(' ')
+
+    expect(prose).not.toMatch(/\bnow\b|\bhappen\b|\bup next\b|running right now/i)
+    expect(next.body).toMatch(/\bpaused\b/)
+    expect(next.lead('Valorant')).toBe('Valorant was next in line.')
+  })
+
   it('renders the ladder of real games from the ranks data', () => {
     render(<Yak2PeakPage />)
 

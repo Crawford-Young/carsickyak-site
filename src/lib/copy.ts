@@ -72,7 +72,7 @@ export const copy = {
       heading: 'how it works',
       paragraphs: [
         'Every game starts on a new account. Leveling up for ranked is my warm up. Then it gets down to business.',
-        'One ladder at a time. The climbs happen live on Twitch, with yak2peak in the stream title. [OWNER: why new accounts instead of your old ones?]',
+        'One ladder at a time. The climbs went out live on Twitch, with yak2peak in the stream title. [OWNER: why new accounts instead of your old ones?]',
         '[OWNER: how did you pick the goal for each game? Is it your old peak from when you used to play, or something else?] [OWNER: does a game count as done the moment it hits the goal, or do you keep climbing for a while after?]',
       ],
     },
@@ -82,8 +82,8 @@ export const copy = {
       doneExceeded: (goal: string, reached: string): string =>
         `Goal was ${goal}. Finished at ${reached}.`,
       doing: (current: string, goal: string): string =>
-        `Climbing now. Currently ${current}, going for ${goal}.`,
-      doingUnranked: (goal: string): string => `Still leveling up for ranked. Goal: ${goal}.`,
+        `Mid-climb. At ${current}, going for ${goal}.`,
+      doingUnranked: (goal: string): string => `Started, not ranked yet. Goal: ${goal}.`,
       queued: (goal: string): string => `Not started yet. Goal: ${goal}.`,
     },
     writeups: {
@@ -107,8 +107,8 @@ export const copy = {
     },
     next: {
       heading: "what's next",
-      lead: (game: string): string => `${game} is up next.`,
-      body: '[OWNER: is yak2peak running right now or paused? If paused, say what it is waiting on and roughly when it picks back up.]',
+      lead: (game: string): string => `${game} was next in line.`,
+      body: "yak2peak is paused. [OWNER: what is it waiting on, and roughly when does it pick back up? Leave either out if you'd rather not say.]",
     },
   },
   covers: {
