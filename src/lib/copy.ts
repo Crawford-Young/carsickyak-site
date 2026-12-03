@@ -10,6 +10,35 @@ export const copy = {
     headline: 'A community built on self growth.',
     subline: 'music, poems, philosophy, fitness, building apps and games — and yes, still gaming.',
   },
+  /**
+   * Home intro (AdSense content wave, 2026-12-03) — drafted for the owner to
+   * edit, not yet yak-voice gated. Facts trace to docs `carsickyak/copy/`
+   * (youtube, panels, stream-titles), `src/data/ranks.json` and approved copy
+   * above; `[OWNER: …]` marks a fact only the owner can supply. Each `*Label`
+   * is an in-text link rendered at the start of the sentence that follows it.
+   */
+  homeIntro: {
+    heading: 'what happens here',
+    origin:
+      'CarsickYak started as gaming. Everything in the line above came after, and the gaming stayed. The approach is the same for all of it: show up and let it play out. [OWNER: why self growth — what it means here, and how the channel got from gaming to all of this]',
+    twitchLabel: 'Twitch',
+    stream:
+      'is where the live part happens. A stream might be a yak2peak ranked climb, folk songs and chill, or a variety night. [OWNER: what a typical stream looks like, start to finish, and what is on the schedule these days] Chat has one rule: no bringing negative value — bringing others down, spamming. [OWNER: community rituals worth naming — recurring bits, channel point rewards, chat traditions]',
+    schedule:
+      "Live Monday and Wednesday, 8–10PM EST, and Saturday, 2–5PM EST. Sometimes Tuesday or Friday too, 8–10PM (if I'm not outside touching grass). The live badge on this page shows whether I'm on right now.",
+    sitePointer: 'The rest of the site goes further into each part.',
+    yak2peakLabel: 'yak2peak',
+    yak2peak:
+      'is a challenge where I try to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. Rocket League is done (the goal was Champion; it finished at Grand Champion), and the page keeps the full ladder: done, doing and queued.',
+    coversLabel: 'covers',
+    covers:
+      'is folk songs and chill: folk covers recorded live on stream, each one linking out to YouTube.',
+    aboutLabel: 'about',
+    about:
+      'is the person behind CarsickYak — the ranked grinder, plus the guitar, poems and camping in the rain that happen off the sticks.',
+    elsewhere:
+      'Videos land on YouTube, and the newest ones show up on this page. CarsickYak is also on TikTok, Instagram, Threads and X; the links sit at the bottom of every page.',
+  },
   live: {
     liveLabel: 'live — come hang',
     offlineLabel: 'offline — back soon',

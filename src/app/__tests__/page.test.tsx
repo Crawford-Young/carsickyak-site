@@ -38,6 +38,7 @@ describe('HomePage', () => {
     render(await HomePage())
 
     expect(screen.getByRole('heading', { level: 1, name: copy.hero.headline })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: copy.homeIntro.heading })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: copy.sections.latestVideos })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: copy.sections.yak2peakTeaser })).toBeInTheDocument()
   })
