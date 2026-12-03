@@ -16,7 +16,7 @@ const { getLiveStatusMock, getLatestVideosMock } = vi.hoisted(() => ({
 vi.mock('@/lib/twitch', () => ({ getLiveStatus: getLiveStatusMock }))
 vi.mock('@/lib/youtube', () => ({ getLatestVideos: getLatestVideosMock }))
 
-import HomePage from '@/app/page'
+import HomePage, { metadata } from '@/app/page'
 
 const VIDEO: VideoSummary = {
   videoId: 'abc',
@@ -62,5 +62,14 @@ describe('HomePage', () => {
 
     expect(getLiveStatusMock).toHaveBeenCalledOnce()
     expect(getLatestVideosMock).toHaveBeenCalledOnce()
+  })
+
+  it('advertises the bare origin as canonical and og:url', () => {
+    expect(metadata.alternates?.canonical).toBe('https://carsickyak.crawfordyoung.dev')
+    expect(metadata.openGraph).toMatchObject({
+      url: 'https://carsickyak.crawfordyoung.dev',
+      title: 'CarsickYak',
+      description: copy.meta.home,
+    })
   })
 })

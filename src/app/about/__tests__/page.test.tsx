@@ -60,6 +60,15 @@ describe('AboutPage', () => {
     expect(metadata.description).toBe(copy.meta.about)
   })
 
+  it('advertises its own url as canonical and og:url, not the home page', () => {
+    expect(metadata.alternates?.canonical).toBe('https://carsickyak.crawfordyoung.dev/about')
+    expect(metadata.openGraph).toMatchObject({
+      url: 'https://carsickyak.crawfordyoung.dev/about',
+      siteName: 'CarsickYak',
+      images: ['/og.png'],
+    })
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = render(<AboutPage />)
 

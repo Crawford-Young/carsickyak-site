@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import PrivacyPage from '@/app/privacy/page'
+import PrivacyPage, { metadata } from '@/app/privacy/page'
+import { copy } from '@/lib/copy'
 
 describe('PrivacyPage', () => {
   it('renders the policy heading', () => {
@@ -56,5 +57,16 @@ describe('PrivacyPage', () => {
     const links = screen.getAllByRole('link', { name: /hello@crawfordyoung\.dev/i })
     expect(links.length).toBeGreaterThan(0)
     expect(links[0]).toHaveAttribute('href', 'mailto:hello@crawfordyoung.dev')
+  })
+
+  it('exposes page metadata with its own canonical and og:url', () => {
+    expect(metadata.title).toBe(copy.privacy.pageTitle)
+    expect(metadata.description).toBe(copy.meta.privacy)
+    expect(metadata.alternates?.canonical).toBe('https://carsickyak.crawfordyoung.dev/privacy')
+    expect(metadata.openGraph).toMatchObject({
+      url: 'https://carsickyak.crawfordyoung.dev/privacy',
+      siteName: 'CarsickYak',
+      images: ['/og.png'],
+    })
   })
 })
