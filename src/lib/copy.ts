@@ -12,6 +12,7 @@ export const copy = {
   },
   live: {
     liveLabel: 'live — come hang',
+    // provisional — not yak-voice gated; user reviews at QA
     offlineLabel: 'offline',
     // provisional — not yak-voice gated; user reviews at QA
     watchCta: 'watch now on Twitch',
@@ -92,8 +93,10 @@ export const copy = {
     scheduleHeading: 'stream schedule',
     scheduleIntro: 'live on twitch:',
     // the times themselves live in `@/lib/stream-schedule` (one source, #70)
+    // provisional — not yak-voice gated; user reviews at QA
     scheduleOccasionalPrefix: 'Occasional',
     // shown instead of the schedule while it is paused; no reason, no return date
+    // provisional — not yak-voice gated; user reviews at QA
     schedulePaused: 'yak2peak and the folk streams are on pause.',
     socialsHeading: 'elsewhere',
   },
