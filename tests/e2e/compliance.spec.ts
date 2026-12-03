@@ -36,6 +36,13 @@ test('the privacy page is reachable from the footer, not just by url', async ({ 
   await expect(page).toHaveURL('/privacy')
 })
 
+test('the contact page is reachable from the footer', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'contact', exact: true }).click()
+  await expect(page).toHaveURL('/contact')
+  await expect(page.getByRole('heading', { name: 'contact', level: 1 })).toBeVisible()
+})
+
 // Vercel held NEXT_PUBLIC_APP_URL=http://localhost:3000 in production, so every
 // deployed page advertised og:url http://localhost:3000 — invisible to every
 // gate, since locally that value is correct. metadataBase is pinned to SITE_URL
