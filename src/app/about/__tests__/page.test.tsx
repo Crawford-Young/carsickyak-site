@@ -54,6 +54,21 @@ describe('AboutPage', () => {
     }
   })
 
+  it('says yak2peak and the folk streams are paused, and hand-writes no stream schedule', () => {
+    const essay = copy.about.essay.flatMap((section) => section.paragraphs).join(' ')
+
+    expect(essay).toMatch(/\bpaused\b/)
+    expect(essay).not.toMatch(/\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/)
+    expect(essay).not.toMatch(/\bPM EST\b/)
+    expect(essay).not.toMatch(/running right now/)
+  })
+
+  it('states the Camp Rockmont record as camper, cabin staff and director years', () => {
+    const essay = copy.about.essay.flatMap((section) => section.paragraphs).join(' ')
+
+    expect(essay).toContain('eight years as a camper, one as cabin staff, one as a director')
+  })
+
   it('renders the photo band with meaningful, specific alt text', () => {
     render(<AboutPage />)
 
