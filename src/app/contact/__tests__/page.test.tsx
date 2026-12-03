@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, expect, it } from 'vitest'
 
@@ -24,15 +24,20 @@ describe('ContactPage', () => {
     expect(screen.getByRole('link', { name: 'privacy policy' })).toHaveAttribute('href', '/privacy')
   })
 
-  it('lists the three stream times', () => {
+  it('says yak2peak and the folk streams are paused instead of listing a schedule', () => {
     render(<ContactPage />)
-    const list = screen.getByRole('list', { name: 'stream schedule' })
-    const items = within(list).getAllByRole('listitem')
-    expect(items.map((i) => i.textContent)).toEqual([
-      'Monday 8:00PM–10:00PM EST',
-      'Wednesday 8:00PM–10:00PM EST',
-      'Saturday 2:00PM–5:00PM EST',
-    ])
+    expect(screen.getByRole('heading', { name: 'stream schedule', level: 2 })).toBeInTheDocument()
+    expect(screen.getByText('yak2peak and the folk streams are on pause.')).toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'stream schedule' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/8:00PM/)).not.toBeInTheDocument()
+  })
+
+  it('keeps twitch reachable through the socials while paused', () => {
+    render(<ContactPage />)
+    expect(screen.getByRole('link', { name: 'twitch' })).toHaveAttribute(
+      'href',
+      'https://twitch.tv/carsickyak',
+    )
   })
 
   it('links every social from the shared data source', () => {
@@ -45,6 +50,7 @@ describe('ContactPage', () => {
   it('has page metadata from copy', () => {
     expect(metadata.title).toBe(copy.contact.pageTitle)
     expect(metadata.description).toBe(copy.meta.contact)
+    expect(copy.meta.contact).toBe('How to reach CarsickYak: email and social links.')
   })
 
   it('has no accessibility violations', async () => {

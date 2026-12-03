@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ScheduleStatus } from '@/components/contact/schedule-status'
 import { copy } from '@/lib/copy'
 import { CONTACT_EMAIL, SOCIALS } from '@/lib/links'
 import { pageMetadata } from '@/lib/page-metadata'
+import { STREAM_SCHEDULE } from '@/lib/stream-schedule'
 
 export const metadata: Metadata = pageMetadata({
   route: '/contact',
@@ -41,15 +43,7 @@ export default function ContactPage(): React.JSX.Element {
 
       <section className="mt-12">
         <h2 className={H2_CLASS}>{contact.scheduleHeading}</h2>
-        <p className="mt-4 text-base leading-relaxed">{contact.scheduleIntro}</p>
-        <ul
-          aria-label={contact.scheduleHeading}
-          className="mt-4 flex list-disc flex-col gap-2 pl-6 text-base leading-relaxed"
-        >
-          {contact.scheduleTimes.map((time) => (
-            <li key={time}>{time}</li>
-          ))}
-        </ul>
+        <ScheduleStatus schedule={STREAM_SCHEDULE} />
       </section>
 
       <section className="mt-12">

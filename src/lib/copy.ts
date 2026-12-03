@@ -12,14 +12,14 @@ export const copy = {
   },
   live: {
     liveLabel: 'live — come hang',
-    offlineLabel: 'offline — back soon',
+    offlineLabel: 'offline',
     // provisional — not yak-voice gated; user reviews at QA
     watchCta: 'watch now on Twitch',
   },
   // provisional — not yak-voice gated; user reviews at QA
   yak2peakTeaser: {
     latestDone: 'latest peak',
-    nextUp: 'next up',
+    queued: 'queued',
     goalPrefix: 'goal:',
   },
   sections: {
@@ -88,11 +88,10 @@ export const copy = {
     privacyLinkLabel: 'privacy policy',
     scheduleHeading: 'stream schedule',
     scheduleIntro: 'live on twitch:',
-    scheduleTimes: [
-      'Monday 8:00PM–10:00PM EST',
-      'Wednesday 8:00PM–10:00PM EST',
-      'Saturday 2:00PM–5:00PM EST',
-    ],
+    // the times themselves live in `@/lib/stream-schedule` (one source, #70)
+    scheduleOccasionalPrefix: 'Occasional',
+    // shown instead of the schedule while it is paused; no reason, no return date
+    schedulePaused: 'yak2peak and the folk streams are on pause.',
     socialsHeading: 'elsewhere',
   },
   notFound: {
@@ -182,13 +181,13 @@ export const copy = {
     },
   },
   meta: {
-    home: 'CarsickYak — gaming, folk covers, and self growth. Live on Twitch Monday, Wednesday, and Saturday.',
+    home: 'CarsickYak — gaming, folk covers, and self growth.',
     yak2peak:
       'yak2peak — a challenge where I try to reach my peak rank in games I used to be good at. The full ladder: done, doing, next.',
     about:
       'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
     covers: 'Folk covers recorded live on stream.',
-    contact: 'How to reach CarsickYak: email, social links, and the Twitch stream schedule.',
+    contact: 'How to reach CarsickYak: email and social links.',
     privacy:
       'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',
   },

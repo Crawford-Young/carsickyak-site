@@ -31,7 +31,8 @@ describe('Yak2PeakTeaser', () => {
   it('features the next queued game (first queued entry) under the gated label with its goal', () => {
     render(<Yak2PeakTeaser ranks={RANKS} />)
 
-    expect(screen.getByText(copy.yak2peakTeaser.nextUp)).toBeInTheDocument()
+    expect(screen.getByText('queued')).toBeInTheDocument()
+    expect(screen.queryByText('next up')).not.toBeInTheDocument()
     expect(screen.getByText('Valorant')).toBeInTheDocument()
     expect(screen.getByText(`${copy.yak2peakTeaser.goalPrefix} Ascendant`)).toBeInTheDocument()
   })
