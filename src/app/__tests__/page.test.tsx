@@ -73,7 +73,13 @@ describe('HomePage', () => {
     })
   })
 
-  it('describes the channel without publishing a stream schedule', () => {
-    expect(copy.meta.home).toBe('CarsickYak — gaming, folk covers, and self growth.')
+  it('renders no stream schedule on the home page', async () => {
+    getLiveStatusMock.mockResolvedValue({ live: false })
+    getLatestVideosMock.mockResolvedValue([])
+
+    render(await HomePage())
+
+    expect(screen.queryByText(/\d{1,2}:\d{2}\s?[AP]M/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /schedule/i })).not.toBeInTheDocument()
   })
 })
