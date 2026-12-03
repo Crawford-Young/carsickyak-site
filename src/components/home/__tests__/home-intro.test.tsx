@@ -34,15 +34,14 @@ describe('HomeIntro', () => {
     expect(twitch).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('states the weekly live schedule from the Twitch schedule panel', () => {
+  it('says yak2peak and the folk streams are paused, and hand-writes no stream schedule', () => {
     const { container } = render(<HomeIntro />)
 
     const text = container.textContent ?? ''
-    expect(text).toContain('Monday')
-    expect(text).toContain('Wednesday')
-    expect(text).toContain('8–10PM EST')
-    expect(text).toContain('Saturday')
-    expect(text).toContain('2–5PM EST')
+    expect(text).toMatch(/\bpaused\b/)
+    expect(text).not.toMatch(/\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/)
+    expect(text).not.toMatch(/\bPM EST\b|\d–\d+PM/)
+    expect(text).not.toMatch(/on the schedule these days/)
   })
 
   it('renders every prose block of the gated copy', () => {
@@ -52,7 +51,6 @@ describe('HomeIntro', () => {
     for (const block of [
       copy.homeIntro.origin,
       copy.homeIntro.stream,
-      copy.homeIntro.schedule,
       copy.homeIntro.sitePointer,
       copy.homeIntro.yak2peak,
       copy.homeIntro.covers,
