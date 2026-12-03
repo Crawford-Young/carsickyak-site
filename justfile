@@ -26,3 +26,4 @@ storybook:
 
 storybook-build:
     pnpm exec storybook build
+    node scripts/check-storybook-css.mjs
