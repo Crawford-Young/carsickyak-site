@@ -67,12 +67,38 @@ export const copy = {
     // provisional — not yak-voice gated; user reviews at QA. Facts: meta.covers
     // and the tiles linking out to YouTube (cover-grid.tsx).
     standing:
-      'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+      'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
     // provisional — not yak-voice gated; user reviews at QA. Names what
     // happened (the feed failed); never promises future content.
     empty: 'No covers to show right now.',
     // provisional — not yak-voice gated; user reviews at QA
     emptyCta: 'watch the channel on YouTube',
+  },
+  /**
+   * Draft — not yet yak-voice gated. Every `[OWNER: …]` is a question for the
+   * owner to answer in place before merge; nothing personal here is invented.
+   * `songs` is keyed by `coverSongId()` from `@/lib/cover-notes`: the video
+   * title, lowercased, with its cover tag, hashtags and punctuation stripped.
+   */
+  coverNotes: {
+    seriesHeading: 'about the series',
+    series: [
+      'Covers are the music side of CarsickYak. The channel started as gaming and grew into the rest of who I am, and music is part of that. [OWNER: why covers — what does playing someone else’s song give you that you don’t get anywhere else?]',
+      'Folk streams on Twitch went out titled “folk songs and chill.” They’re paused.',
+      'Every card links to the full video on YouTube, and each title names the song and the artist it’s by. [OWNER: how does a song make the list — one you already love, a chat request, or whatever you’re learning that week?] [OWNER: is there a song or an artist you keep meaning to get to?]',
+      'I play five instruments. [OWNER: which five, and which ones show up on these covers?] I also built my own tuner app. It started as me wanting a tuner off my phone and turned into a spot to keep all my music stuff. [OWNER: how did you learn to play — lessons, by ear, at camp, something else?]',
+      'This page is covers only, so originals like Paradise Falls aren’t here. The poem came first, written in summer 2024, my last summer at Camp Rockmont, about committing to the next stop in life without knowing what it is. Paradise Falls is also a real cliff-jumping spot in North Carolina. I’m terrified of heights and jumped anyway. The song came after.',
+    ],
+    songs: {
+      'all-the-debts-i-owe-caamp':
+        'All the Debts I Owe is by Caamp. [OWNER: why this song — what about it made you want to learn it?] [OWNER: how do you play it — which instrument, and any capo or tuning change from the record?]',
+      'all-the-pretty-girls-kaleo':
+        'All the Pretty Girls is by Kaleo, a band from Iceland. [OWNER: what made you pick this one?] [OWNER: did you keep the original key, or move it to fit your voice?]',
+      'cleopatra-the-lumineers':
+        'Cleopatra is the title track of The Lumineers’ 2016 album, Cleopatra. [OWNER: what does this song mean to you?] [OWNER: what, if anything, did you change from the record?]',
+      'sleep-on-the-floor-the-lumineers':
+        'Sleep on the Floor is on The Lumineers’ 2016 album Cleopatra. [OWNER: two Lumineers songs so far — what keeps pulling you back to them?] [OWNER: which part of this one do you most like playing?]',
+    },
   },
   footer: {
     attribution: 'made by Crawford Young',
@@ -187,7 +213,7 @@ export const copy = {
       'yak2peak — a challenge where I try to reach my peak rank in games I used to be good at. The full ladder: done, doing, next.',
     about:
       'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
-    covers: 'Folk covers recorded live on stream.',
+    covers: 'Folk covers by CarsickYak, each linking to the full video on YouTube.',
     contact: 'How to reach CarsickYak: email, social links, and the Twitch stream schedule.',
     privacy:
       'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',

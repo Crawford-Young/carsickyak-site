@@ -17,6 +17,10 @@ function makeVideos(count: number): VideoSummary[] {
   }))
 }
 
+function videoTitled(title: string): VideoSummary[] {
+  return makeVideos(1).map((video) => ({ ...video, title }))
+}
+
 describe('CoverGrid', () => {
   it('renders a quiet empty state with a channel link when the feed is empty', () => {
     render(<CoverGrid videos={[]} />)
@@ -63,6 +67,38 @@ describe('CoverGrid', () => {
       expect(thumb).not.toHaveAttribute('loading', 'lazy')
     })
     expect(thumbs[4]).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('shows the cover note under the title when the song has one', () => {
+    render(<CoverGrid videos={videoTitled('Cleopatra - The Lumineers (cover)')} />)
+
+    const note = screen.getByText(copy.coverNotes.songs['cleopatra-the-lumineers'])
+    const card = note.closest('article')
+    expect(card).not.toBeNull()
+    expect(within(card as HTMLElement).getByText('Cleopatra - The Lumineers (cover)')).toBeVisible()
+  })
+
+  it('keeps the note out of the link so the link name stays the title', () => {
+    render(<CoverGrid videos={videoTitled('Cleopatra - The Lumineers (Cover)')} />)
+
+    expect(
+      screen.getByRole('link', { name: 'Cleopatra - The Lumineers (Cover)' }),
+    ).toBeInTheDocument()
+  })
+
+  it('renders a card with no note when the song has none', () => {
+    const { container } = render(<CoverGrid videos={makeVideos(1)} />)
+
+    const card = container.querySelector('article')
+    expect(card?.textContent).toBe('Cover 0')
+  })
+
+  it('has no accessibility violations with a cover note showing', async () => {
+    const { container } = render(
+      <CoverGrid videos={videoTitled('Cleopatra - The Lumineers (Cover)')} />,
+    )
+
+    expect(await axe(container)).toHaveNoViolations()
   })
 
   it('has no accessibility violations when populated', async () => {

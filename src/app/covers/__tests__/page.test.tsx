@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { copy } from '@/lib/copy'
@@ -50,9 +50,45 @@ describe('CoversPage', () => {
 
     expect(
       screen.getByText(
-        'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+        'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
       ),
     ).toBeInTheDocument()
+  })
+
+  it('renders the series section with its heading and every paragraph', async () => {
+    getCoverVideosMock.mockResolvedValue([VIDEO])
+
+    render(await CoversPage())
+
+    const heading = screen.getByRole('heading', {
+      level: 2,
+      name: copy.coverNotes.seriesHeading,
+    })
+    const section = heading.closest('section')
+    expect(section).toHaveAttribute('aria-labelledby', heading.id)
+    for (const paragraph of copy.coverNotes.series) {
+      expect(within(section as HTMLElement).getByText(paragraph)).toBeInTheDocument()
+    }
+  })
+
+  it('says the folk streams are paused and hand-writes no stream schedule', () => {
+    const series = copy.coverNotes.series.join(' ')
+
+    expect(series).toMatch(/\bpaused\b/)
+    expect(series).not.toMatch(/\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/)
+    expect(series).not.toMatch(/\bPM EST\b/)
+    expect(series).not.toMatch(/running right now|on a break/)
+  })
+
+  it('renders the series section even when the feed is empty', async () => {
+    getCoverVideosMock.mockResolvedValue([])
+
+    render(await CoversPage())
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: copy.coverNotes.seriesHeading }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(copy.coverNotes.series[0])).toBeInTheDocument()
   })
 
   it('renders a card for each cover video from the adapter', async () => {
