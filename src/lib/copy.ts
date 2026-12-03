@@ -60,7 +60,7 @@ export const copy = {
         heading: 'the channel',
         paragraphs: [
           'Started as gaming. Evolved into who I am — music, poems, philosophy, fitness, building apps and games, and yes, still gaming. [OWNER: when the channel started, what you played first, and where the name CarsickYak came from]',
-          "I'm live on Twitch Monday and Wednesday from 8 to 10PM EST and Saturday from 2 to 5PM EST, with the occasional Tuesday or Friday (if I'm not outside touching grass). The ranked side is yak2peak, a challenge where I try to reach my peak rank in games I used to be good at. The full ladder is on the yak2peak page. The music side is folk songs and chill, and the covers recorded on stream are on the covers page.",
+          "I'm live on Twitch Monday and Wednesday from 8 to 10PM EST and Saturday from 2 to 5PM EST, with the occasional Tuesday or Friday (if I'm not outside touching grass). The ranked side is yak2peak, a challenge where I try to reach my peak rank in games I used to be good at. The full ladder is on the yak2peak page. [OWNER: are yak2peak and the folk streams running right now, or paused?] The music side is folk songs and chill, and the covers are on the covers page.",
           "The line under all of it is a community built on self growth. Chat has one rule, and it's a thing not to do: bringing negative value to the chat — bringing others down, spamming.",
         ],
       },
@@ -76,8 +76,8 @@ export const copy = {
         heading: 'music, poems and the outdoors',
         paragraphs: [
           'As for the music, the writing and the time outside: they make me who I am — a philosophical, emotional, musical, fun, and more guy. Need to be able to be yourself to fully bring yourself to the people around you, to help them do the same.',
-          "The outdoors goes back to Camp Rockmont: eight years as a camper, then two summers on staff. I've also been a whitewater kayak and canoe instructor. I play five instruments [OWNER: which five?] and chess. [OWNER: fitness is in the channel line but no source covers it — what you train, or cut it here]",
-          "Some of the poems came out of that last summer at camp. Paradise Falls is about having to fully commit to the next stop in life without knowing what it is. I'm terrified of heights and still did the cliff jump at Paradise Falls in North Carolina, so it's a real event as well as the analogy. It was a poem before it was a CarsickYak song. Souls came after reading Cicero on living and dying well. [OWNER: where to read the poems — a Substack link?]",
+          "Outside, there's Camp Rockmont: eight years as a camper, then on staff. I've also been a whitewater kayak and canoe instructor. I play five instruments [OWNER: which five?] and chess. [OWNER: fitness is in the channel line but no source covers it — what you train, or cut it here]",
+          "Some of the poems came out of my last summer at Camp Rockmont, in 2024. Paradise Falls is about having to fully commit to the next stop in life without knowing what it is. I'm terrified of heights and still did the cliff jump at Paradise Falls in North Carolina, so it's a real event as well as the analogy. It was a poem before it was a CarsickYak song. Souls came after reading Cicero on living and dying well. [OWNER: where to read the poems — a Substack link?]",
         ],
       },
       {
