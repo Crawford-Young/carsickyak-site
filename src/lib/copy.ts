@@ -67,7 +67,7 @@ export const copy = {
     // provisional — not yak-voice gated; user reviews at QA. Facts: meta.covers
     // and the tiles linking out to YouTube (cover-grid.tsx).
     standing:
-      'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+      'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
     // provisional — not yak-voice gated; user reviews at QA. Names what
     // happened (the feed failed); never promises future content.
     empty: 'No covers to show right now.',
@@ -186,8 +186,8 @@ export const copy = {
       'yak2peak — a challenge where I try to reach my peak rank in games I used to be good at. The full ladder: done, doing, next.',
     about:
       'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
-    covers: 'Folk covers recorded live on stream.',
     contact: 'How to reach CarsickYak: email and social links.',
+    covers: 'Folk covers by CarsickYak, each linking to the full video on YouTube.',
     privacy:
       'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',
   },

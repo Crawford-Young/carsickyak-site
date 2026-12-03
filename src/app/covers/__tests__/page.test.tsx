@@ -50,7 +50,7 @@ describe('CoversPage', () => {
 
     expect(
       screen.getByText(
-        'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+        'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
       ),
     ).toBeInTheDocument()
   })
@@ -91,7 +91,9 @@ describe('CoversPage', () => {
 
   it('exposes page metadata from the gated copy source', () => {
     expect(metadata.title).toBe(copy.covers.pageTitle)
-    expect(metadata.description).toBe(copy.meta.covers)
+    expect(metadata.description).toBe(
+      'Folk covers by CarsickYak, each linking to the full video on YouTube.',
+    )
   })
 
   it('advertises its own url as canonical and og:url, not the home page', () => {
