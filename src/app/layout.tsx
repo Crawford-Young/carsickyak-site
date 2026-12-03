@@ -7,7 +7,9 @@ import './globals.css'
 import { SiteFooter } from '@/components/chrome/site-footer'
 import { SiteNav } from '@/components/chrome/site-nav'
 import { ThemeProvider } from '@/components/providers/theme-provider'
+import { ADSENSE_ACCOUNT_META } from '@/lib/adsense'
 import { copy } from '@/lib/copy'
+import { SITE_NAME, SITE_OG_IMAGE } from '@/lib/page-metadata'
 import { SITE_URL } from '@/lib/site-routes'
 
 const inter = Inter({
@@ -27,18 +29,21 @@ export const metadata: Metadata = {
   // a canonical URL is a published fact about the host, not a per-env knob.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'CarsickYak',
-    template: '%s · CarsickYak',
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
   description: copy.meta.home,
+  // Fallback for routes without their own metadata (e.g. not-found). Every
+  // page sets its own og:url and canonical through pageMetadata(), so this
+  // block carries no url: inheriting one made every page advertise home.
   openGraph: {
-    title: 'CarsickYak',
+    title: SITE_NAME,
     description: copy.meta.home,
-    url: '/',
-    siteName: 'CarsickYak',
-    images: ['/og.png'],
+    siteName: SITE_NAME,
+    images: [SITE_OG_IMAGE],
     type: 'website',
   },
+  other: ADSENSE_ACCOUNT_META,
 }
 
 export default function RootLayout({

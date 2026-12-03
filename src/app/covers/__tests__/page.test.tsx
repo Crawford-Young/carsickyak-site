@@ -40,6 +40,21 @@ describe('CoversPage', () => {
     expect(screen.getByText(copy.covers.intro)).toBeInTheDocument()
   })
 
+  it.each([
+    ['populated', [VIDEO]],
+    ['empty', []],
+  ])('always renders the standing paragraph above the grid (%s feed)', async (_, videos) => {
+    getCoverVideosMock.mockResolvedValue(videos)
+
+    render(await CoversPage())
+
+    expect(
+      screen.getByText(
+        'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+      ),
+    ).toBeInTheDocument()
+  })
+
   it('renders a card for each cover video from the adapter', async () => {
     getCoverVideosMock.mockResolvedValue([VIDEO])
 
@@ -56,7 +71,10 @@ describe('CoversPage', () => {
 
     render(await CoversPage())
 
-    expect(screen.getByText(copy.covers.empty)).toBeInTheDocument()
+    // The page must never read as under construction: the empty state names
+    // what happened, not a promise of future content.
+    expect(screen.getByText("The cover list didn't load this time.")).toBeInTheDocument()
+    expect(screen.queryByText(/coming soon|up yet/i)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
       'href',
       YOUTUBE_CHANNEL_URL,
@@ -74,5 +92,14 @@ describe('CoversPage', () => {
   it('exposes page metadata from the gated copy source', () => {
     expect(metadata.title).toBe(copy.covers.pageTitle)
     expect(metadata.description).toBe(copy.meta.covers)
+  })
+
+  it('advertises its own url as canonical and og:url, not the home page', () => {
+    expect(metadata.alternates?.canonical).toBe('https://carsickyak.crawfordyoung.dev/covers')
+    expect(metadata.openGraph).toMatchObject({
+      url: 'https://carsickyak.crawfordyoung.dev/covers',
+      siteName: 'CarsickYak',
+      images: ['/og.png'],
+    })
   })
 })

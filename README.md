@@ -33,13 +33,13 @@ just dev                     # http://localhost:3000
 All server vars are validated at startup by `src/env.ts`. See `.env.example` for the
 full list with obtain-instructions. Summary:
 
-| Var                                         | Purpose                    | Where to get it                                                  |
-| ------------------------------------------- | -------------------------- | ---------------------------------------------------------------- |
-| `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET` | live-status app token      | https://dev.twitch.tv/console/apps                               |
-| `YOUTUBE_API_KEY`                           | video feeds                | Google Cloud console, YouTube Data API v3 enabled                |
-| `YOUTUBE_CHANNEL_ID`                        | the @CarsickYak channel id | `GET youtube/v3/channels?forHandle=CarsickYak&part=id&key=<key>` |
-| `YOUTUBE_COVERS_PLAYLIST_ID`                | optional covers playlist   | YouTube Studio (optional)                                        |
-| `NEXT_PUBLIC_APP_URL`                       | base URL for metadata/OG   | `http://localhost:3000` locally                                  |
+| Var                                         | Purpose                                                                                         | Where to get it                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET` | live-status app token                                                                           | https://dev.twitch.tv/console/apps                               |
+| `YOUTUBE_API_KEY`                           | video feeds                                                                                     | Google Cloud console, YouTube Data API v3 enabled                |
+| `YOUTUBE_CHANNEL_ID`                        | the @CarsickYak channel id                                                                      | `GET youtube/v3/channels?forHandle=CarsickYak&part=id&key=<key>` |
+| `YOUTUBE_COVERS_PLAYLIST_ID`                | optional covers playlist                                                                        | YouTube Studio (optional)                                        |
+| `NEXT_PUBLIC_APP_URL`                       | unconsumed: metadata, canonical and OG urls are pinned to `SITE_URL` (`src/lib/site-routes.ts`) | `http://localhost:3000` locally                                  |
 
 `.env.local` is gitignored and never committed.
 

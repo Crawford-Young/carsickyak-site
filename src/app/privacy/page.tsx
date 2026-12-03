@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 
 import { copy } from '@/lib/copy'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  route: '/privacy',
   title: copy.privacy.pageTitle,
   description: copy.meta.privacy,
-}
+})
 
 const ADS_SETTINGS_URL = 'https://www.google.com/settings/ads'
 const ABOUT_ADS_URL = 'https://www.aboutads.info/choices/'

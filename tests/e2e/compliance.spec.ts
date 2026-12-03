@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-import { SITE_URL } from '@/lib/site-routes'
+import { SITE_URL, STATIC_ROUTES } from '@/lib/site-routes'
 
 const PUBLISHER_LINE = 'google.com, pub-4628379278051632, DIRECT, f08c47fec0942fa0'
+const ADSENSE_ACCOUNT_TAG =
+  /<meta name="google-adsense-account" content="ca-pub-4628379278051632"\s*\/?>/
 
 test('ads.txt serves the publisher line as plain text', async ({ request }) => {
   const response = await request.get('/ads.txt')
@@ -44,6 +46,30 @@ test('canonical metadata advertises the production origin, not localhost', async
   const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content')
   expect(ogUrl).toBe(SITE_URL)
 })
+
+// AdSense site verification reads the served HTML, not a rendered DOM, so the
+// tag must be in the raw response's <head> — request.get, not page.goto.
+test('the home page head carries the AdSense account meta tag in its raw HTML', async ({
+  request,
+}) => {
+  const response = await request.get('/')
+  expect(response.status()).toBe(200)
+  const html = await response.text()
+  const head = html.slice(0, html.indexOf('</head>'))
+  expect(head).toMatch(ADSENSE_ACCOUNT_TAG)
+})
+
+// Next merges metadata shallowly, so before each page restated its own
+// openGraph every route inherited the layout's og:url and advertised the home
+// page. Expected urls follow buildSitemap: the root is the bare origin.
+for (const route of STATIC_ROUTES) {
+  test(`${route} advertises its own url as og:url and canonical`, async ({ page }) => {
+    const expected = route === '/' ? SITE_URL : `${SITE_URL}${route}`
+    await page.goto(route)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', expected)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected)
+  })
+}
 
 test('unknown paths return a real 404 status', async ({ request }) => {
   expect((await request.get('/definitely-not-a-real-page')).status()).toBe(404)

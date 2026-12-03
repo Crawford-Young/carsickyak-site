@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 
 import { RankLadder } from '@/components/yak2peak/rank-ladder'
 import { copy } from '@/lib/copy'
+import { pageMetadata } from '@/lib/page-metadata'
 import { ranks } from '@/lib/ranks'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  route: '/yak2peak',
   title: copy.yak2peakLadder.pageTitle,
   description: copy.meta.yak2peak,
-}
+})
 
 export default function Yak2PeakPage(): React.JSX.Element {
   return (

@@ -8,9 +8,14 @@ export function siteRoutes(): readonly string[] {
   return STATIC_ROUTES
 }
 
+/** Absolute url for a route; the root is the bare origin, with no trailing slash. */
+export function routeUrl(route: string): string {
+  return route === '/' ? SITE_URL : `${SITE_URL}${route}`
+}
+
 export function buildSitemap(lastModified: Date): MetadataRoute.Sitemap {
   return siteRoutes().map((route) => ({
-    url: route === '/' ? SITE_URL : `${SITE_URL}${route}`,
+    url: routeUrl(route),
     lastModified,
   }))
 }

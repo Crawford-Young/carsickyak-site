@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { copy } from '@/lib/copy'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  route: '/about',
   title: copy.about.pageTitle,
   description: copy.meta.about,
-}
+})
 
 interface Photo {
   readonly src: string

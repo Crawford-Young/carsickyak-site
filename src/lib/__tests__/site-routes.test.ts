@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { SITE_URL, siteRoutes, buildSitemap } from '@/lib/site-routes'
+import { SITE_URL, siteRoutes, buildSitemap, routeUrl } from '@/lib/site-routes'
 
 describe('site-routes', () => {
   it('points at the carsickyak subdomain', () => {
@@ -8,6 +8,11 @@ describe('site-routes', () => {
 
   it('lists every public route', () => {
     expect(siteRoutes()).toEqual(['/', '/about', '/covers', '/yak2peak', '/privacy'])
+  })
+
+  it('resolves a route to its absolute url, the root to the bare origin', () => {
+    expect(routeUrl('/')).toBe('https://carsickyak.crawfordyoung.dev')
+    expect(routeUrl('/yak2peak')).toBe('https://carsickyak.crawfordyoung.dev/yak2peak')
   })
 
   it('builds absolute urls with no trailing slash on the root', () => {

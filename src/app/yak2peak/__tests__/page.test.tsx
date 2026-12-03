@@ -30,4 +30,13 @@ describe('Yak2PeakPage', () => {
     expect(metadata.title).toBe(copy.yak2peakLadder.pageTitle)
     expect(metadata.description).toBe(copy.meta.yak2peak)
   })
+
+  it('advertises its own url as canonical and og:url, not the home page', () => {
+    expect(metadata.alternates?.canonical).toBe('https://carsickyak.crawfordyoung.dev/yak2peak')
+    expect(metadata.openGraph).toMatchObject({
+      url: 'https://carsickyak.crawfordyoung.dev/yak2peak',
+      siteName: 'CarsickYak',
+      images: ['/og.png'],
+    })
+  })
 })
