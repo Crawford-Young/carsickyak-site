@@ -28,6 +28,17 @@ describe('CoverGrid', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
+  it('words a failed load differently from an empty feed', () => {
+    render(<CoverGrid videos={[]} loadFailed />)
+
+    expect(screen.getByText(copy.covers.loadFailed)).toBeInTheDocument()
+    expect(screen.queryByText(copy.covers.empty)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
+      'href',
+      YOUTUBE_CHANNEL_URL,
+    )
+  })
+
   it('renders one external card per video with its title', () => {
     render(<CoverGrid videos={makeVideos(3)} />)
 
@@ -67,6 +78,12 @@ describe('CoverGrid', () => {
 
   it('has no accessibility violations when populated', async () => {
     const { container } = render(<CoverGrid videos={makeVideos(3)} />)
+
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('has no accessibility violations when the load failed', async () => {
+    const { container } = render(<CoverGrid videos={[]} loadFailed />)
 
     expect(await axe(container)).toHaveNoViolations()
   })

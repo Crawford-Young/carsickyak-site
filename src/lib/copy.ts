@@ -69,9 +69,12 @@ export const copy = {
     // and the tiles linking out to YouTube (cover-grid.tsx).
     standing:
       'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
-    // provisional — not yak-voice gated; user reviews at QA. Names what
-    // happened (the feed failed); never promises future content.
-    empty: 'No covers to show right now.',
+    // provisional — not yak-voice gated; user reviews at QA. The feed loaded
+    // and has no covers; never promises future content.
+    empty: 'No covers yet.',
+    // provisional — not yak-voice gated; user reviews at QA. The feed fetch
+    // failed; says nothing about when covers or streams return.
+    loadFailed: "Couldn't load the covers right now.",
     // provisional — not yak-voice gated; user reviews at QA
     emptyCta: 'watch the channel on YouTube',
   },

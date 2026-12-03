@@ -181,15 +181,18 @@ describe('getCoverVideos', () => {
 
     const { getCoverVideos } = await loadYoutube()
 
-    await expect(getCoverVideos()).resolves.toEqual([
-      {
-        videoId: 'cover-1',
-        title: 'Cover Song Live',
-        publishedAt: '2026-07-04T00:00:00Z',
-        thumbnailUrl: 'https://img.example.com/cover-1.jpg',
-        url: 'https://www.youtube.com/watch?v=cover-1',
-      },
-    ])
+    await expect(getCoverVideos()).resolves.toEqual({
+      ok: true,
+      videos: [
+        {
+          videoId: 'cover-1',
+          title: 'Cover Song Live',
+          publishedAt: '2026-07-04T00:00:00Z',
+          thumbnailUrl: 'https://img.example.com/cover-1.jpg',
+          url: 'https://www.youtube.com/watch?v=cover-1',
+        },
+      ],
+    })
     expect(requestedPlaylistId).toBe(COVERS_PLAYLIST_ID)
     // The covers page is uncapped by design; the dedicated playlist branch must
     // request the YouTube page maximum, not the home strip's 6-item cap (issue #5).
@@ -226,26 +229,39 @@ describe('getCoverVideos', () => {
 
     const { getCoverVideos } = await loadYoutube()
 
-    await expect(getCoverVideos()).resolves.toEqual([
-      {
-        videoId: 'vid-cover',
-        title: 'My Cover of a song',
-        publishedAt: '2026-07-05T00:00:00Z',
-        thumbnailUrl: 'https://img.example.com/vid-cover.jpg',
-        url: 'https://www.youtube.com/watch?v=vid-cover',
-      },
-    ])
+    await expect(getCoverVideos()).resolves.toEqual({
+      ok: true,
+      videos: [
+        {
+          videoId: 'vid-cover',
+          title: 'My Cover of a song',
+          publishedAt: '2026-07-05T00:00:00Z',
+          thumbnailUrl: 'https://img.example.com/vid-cover.jpg',
+          url: 'https://www.youtube.com/watch?v=vid-cover',
+        },
+      ],
+    })
     expect(requestedPlaylistId).toBe(UPLOADS_PLAYLIST_ID)
     expect(requestedMaxResults).toBe('48')
   })
 
-  it('returns [] and logs when the playlistItems request fails', async () => {
+  it('returns ok with no videos when the fetch succeeds but nothing matches', async () => {
+    stubYoutubeEnv()
+    server.use(http.get(PLAYLIST_ITEMS_URL, () => HttpResponse.json({ items: [] })))
+
+    const { getCoverVideos } = await loadYoutube()
+
+    await expect(getCoverVideos()).resolves.toEqual({ ok: true, videos: [] })
+    expect(loggerErrorMock).not.toHaveBeenCalled()
+  })
+
+  it('returns { ok: false } and logs when the playlistItems request fails', async () => {
     stubYoutubeEnv()
     server.use(http.get(PLAYLIST_ITEMS_URL, () => new HttpResponse(null, { status: 500 })))
 
     const { getCoverVideos } = await loadYoutube()
 
-    await expect(getCoverVideos()).resolves.toEqual([])
+    await expect(getCoverVideos()).resolves.toEqual({ ok: false })
     expect(loggerErrorMock).toHaveBeenCalledWith(
       { error: expect.any(Error) },
       'getCoverVideos failed',

@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { routeUrl } from '@/lib/site-routes'
 
 export const SITE_NAME = 'CarsickYak'
+/** Page-title pattern: Next's `title.template` in the layout and og:title below. */
+export const TITLE_TEMPLATE = `%s · ${SITE_NAME}`
 export const SITE_OG_IMAGE = '/og.png'
 
 export interface PageMetadataInput {
@@ -24,7 +26,7 @@ export function pageMetadata({ route, title, description }: PageMetadataInput): 
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: title === undefined ? SITE_NAME : `${title} · ${SITE_NAME}`,
+      title: title === undefined ? SITE_NAME : TITLE_TEMPLATE.replace('%s', title),
       description,
       url,
       siteName: SITE_NAME,

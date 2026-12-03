@@ -6,6 +6,8 @@ import type { VideoSummary } from '@/lib/youtube'
 
 interface CoverGridProps {
   readonly videos: readonly VideoSummary[]
+  /** The feed fetch failed, as opposed to succeeding with no covers. */
+  readonly loadFailed?: boolean
 }
 
 const ABOVE_FOLD_THUMBNAIL_COUNT = 4
@@ -15,11 +17,11 @@ const ABOVE_FOLD_THUMBNAIL_COUNT = 4
  * an empty feed renders a quiet empty state with a channel link instead of
  * disappearing — and a populated feed renders every video with no cap.
  */
-export function CoverGrid({ videos }: CoverGridProps): React.JSX.Element {
+export function CoverGrid({ videos, loadFailed = false }: CoverGridProps): React.JSX.Element {
   if (videos.length === 0) {
     return (
       <p className="text-muted-foreground mt-16 text-center text-base">
-        {copy.covers.empty}{' '}
+        {loadFailed ? copy.covers.loadFailed : copy.covers.empty}{' '}
         <a
           href={YOUTUBE_CHANNEL_URL}
           target="_blank"

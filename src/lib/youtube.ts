@@ -75,18 +75,28 @@ export async function getLatestVideos(): Promise<VideoSummary[]> {
   }
 }
 
-export async function getCoverVideos(): Promise<VideoSummary[]> {
+/**
+ * Discriminated so callers can tell a failed fetch from a successful empty
+ * result — both used to collapse to `[]`.
+ */
+export type CoverVideosResult =
+  { readonly ok: true; readonly videos: VideoSummary[] } | { readonly ok: false }
+
+export async function getCoverVideos(): Promise<CoverVideosResult> {
   try {
     if (env.YOUTUBE_COVERS_PLAYLIST_ID) {
-      return await fetchPlaylist(env.YOUTUBE_COVERS_PLAYLIST_ID, COVERS_FETCH_COUNT)
+      return {
+        ok: true,
+        videos: await fetchPlaylist(env.YOUTUBE_COVERS_PLAYLIST_ID, COVERS_FETCH_COUNT),
+      }
     }
     const uploads = await fetchPlaylist(
       uploadsPlaylistId(env.YOUTUBE_CHANNEL_ID),
       COVERS_SCAN_COUNT,
     )
-    return uploads.filter((video) => COVERS_TITLE_PATTERN.test(video.title))
+    return { ok: true, videos: uploads.filter((video) => COVERS_TITLE_PATTERN.test(video.title)) }
   } catch (error) {
     logger.error({ error }, 'getCoverVideos failed')
-    return []
+    return { ok: false }
   }
 }

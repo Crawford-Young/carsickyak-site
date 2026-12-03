@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function CoversPage(): Promise<React.JSX.Element> {
-  const videos = await getCoverVideos()
+  const result = await getCoverVideos()
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-16">
       <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -22,7 +22,7 @@ export default async function CoversPage(): Promise<React.JSX.Element> {
       <p className="text-muted-foreground mt-4 max-w-2xl text-base leading-relaxed">
         {copy.covers.standing}
       </p>
-      <CoverGrid videos={videos} />
+      <CoverGrid videos={result.ok ? result.videos : []} loadFailed={!result.ok} />
     </main>
   )
 }
