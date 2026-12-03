@@ -63,6 +63,19 @@ export default function AboutPage(): React.JSX.Element {
         </div>
       </section>
 
+      <div className="mt-20 flex flex-col gap-12">
+        {copy.about.essay.map((section) => (
+          <section key={section.heading}>
+            <h2 className="font-serif text-2xl font-semibold tracking-tight">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-base leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ))}
+      </div>
+
       <figure className="mt-20 flex flex-col items-center text-center">
         <blockquote className="max-w-2xl font-serif text-2xl leading-snug font-medium text-balance sm:text-3xl">
           {copy.about.quote.text}

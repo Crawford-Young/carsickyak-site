@@ -48,6 +48,45 @@ export const copy = {
       heading: 'outside',
       body: 'Guitar, poems, camping in the rain. The part of the channel that happens off the sticks.',
     },
+    /**
+     * Draft essay — NOT yak-voice gated; the owner edits it before merge.
+     * Facts trace to `docs/web/adsense-approval/content/w3-interview-notes.md`
+     * (section C, plus A where the poems touch the channel) and the accepted
+     * channel copy in `docs/web/carsickyak/copy/`. Every `[OWNER: …]` marker is
+     * a fact no source has; the owner fills or cuts it.
+     */
+    essay: [
+      {
+        heading: 'the channel',
+        paragraphs: [
+          'Started as gaming. Evolved into who I am — music, poems, philosophy, fitness, building apps and games, and yes, still gaming. [OWNER: when the channel started, what you played first, and where the name CarsickYak came from]',
+          'On Twitch, the ranked side was yak2peak, a challenge to reach my peak rank in games I used to be good at. The full ladder is on the yak2peak page. The music side was folk songs and chill, and the covers are on the covers page. Both streams are paused.',
+          "The line under all of it is a community built on self growth. Chat has one rule, and it's a thing not to do: bringing negative value to the chat — bringing others down, spamming.",
+        ],
+      },
+      {
+        heading: 'the person behind it',
+        paragraphs: [
+          "I'm Crawford Young. Tech started for me as a kid: I was the tech guy in the family, so when the wifi went out, it was on me. I took CS classes in high school and never looked back. I've always been a logical and creative person and CS is the middle of both.",
+          "I graduated from Auburn in fall 2025 with a B.S. in computer science, summa cum laude, in three and a half years, and was president of the Web Dev Club while I was there. Now I'm an Associate Software Engineer at Aderant, working on AI-powered features for legal practice software.",
+          "I've always thought of myself as a person who doesn't make sense — I loved tech but was athletic. One of my poems, Paradox, came out of reflecting on why I saw myself that way, and why I wanted to.",
+        ],
+      },
+      {
+        heading: 'music, poems and the outdoors',
+        paragraphs: [
+          'As for the music, the writing and the time outside: they make me who I am — a philosophical, emotional, musical, fun, and more guy. Need to be able to be yourself to fully bring yourself to the people around you, to help them do the same.',
+          "Outside, there's Camp Rockmont: ten summers, eight years as a camper, one as cabin staff, one as a director. I've also been a whitewater kayak and canoe instructor. I play five instruments [OWNER: which five?] and chess. [OWNER: fitness is in the channel line but no source covers it — what you train, or cut it here]",
+          "Some of the poems came out of my last summer at Camp Rockmont, in 2024. Paradise Falls is about having to fully commit to the next stop in life without knowing what it is. I'm terrified of heights and still did the cliff jump at Paradise Falls in North Carolina, so it's a real event as well as the analogy. It was a poem before it was a CarsickYak song. Souls came after reading Cicero on living and dying well. [OWNER: where to read the poems — a Substack link?]",
+        ],
+      },
+      {
+        heading: "where it's going",
+        paragraphs: [
+          "I'm driven by self-improvement. I want to help people explore their interests in life and grow closer to the person they want to be. [OWNER: what you're building toward with the channel itself — a goal or a next series, in your words]",
+        ],
+      },
+    ],
   },
   yak2peak: {
     intro: 'A challenge where I try to reach my peak rank in games I used to be good at.',
