@@ -60,6 +60,57 @@ export const copy = {
     queuedHeading: 'queued',
     goalPrefix: 'goal',
   },
+  /**
+   * yak2peak page prose (AdSense content pass, 2026-12) — provisional, not
+   * yak-voice gated. Every `[OWNER: …]` mark is a gap the owner fills before
+   * merge. Ranks are never written into this prose: the status lines are
+   * templates filled from `src/data/ranks.json`, and write-ups are keyed by
+   * the game name used there.
+   */
+  yak2peakPage: {
+    howItWorks: {
+      heading: 'how it works',
+      paragraphs: [
+        'Every game starts on a new account. Leveling up for ranked is my warm up. Then it gets down to business.',
+        'One ladder at a time. The climbs happen live on Twitch, with yak2peak in the stream title. [OWNER: why new accounts instead of your old ones?]',
+        '[OWNER: how did you pick the goal for each game? Is it your old peak from when you used to play, or something else?] [OWNER: does a game count as done the moment it hits the goal, or do you keep climbing for a while after?]',
+      ],
+    },
+    gamesHeading: 'the games',
+    status: {
+      doneMet: (goal: string): string => `Goal was ${goal}. Reached it.`,
+      doneExceeded: (goal: string, reached: string): string =>
+        `Goal was ${goal}. Finished at ${reached}.`,
+      doing: (current: string, goal: string): string =>
+        `Climbing now. Currently ${current}, going for ${goal}.`,
+      doingUnranked: (goal: string): string => `Still leveling up for ranked. Goal: ${goal}.`,
+      queued: (goal: string): string => `Not started yet. Goal: ${goal}.`,
+    },
+    writeups: {
+      'Rocket League': [
+        'First one done. The ranked streams ran as "yak2peak climb to gc".',
+        '[OWNER: was the goal your old peak from back in the day, and what got you past it?] [OWNER: how long did the climb take, and which rank was hardest to get out of?]',
+      ],
+      Overwatch: [
+        'Second one done.',
+        '[OWNER: which role did you queue (tank, damage or support), and did that change on the way up?] [OWNER: how long did it take, and what made it harder or easier than Rocket League?]',
+      ],
+      Valorant: [
+        '[OWNER: when did you play Valorant before, and was the goal your old peak?] [OWNER: which agents are you planning to climb on?]',
+      ],
+      'R6 Siege': [
+        '[OWNER: when did you play Siege before, and what was your old peak?] [OWNER: your Siege clips playlist says "Average lurk experience." Is lurking the plan for the climb, or a different role?]',
+      ],
+      CS2: [
+        '[OWNER: did you play CS:GO back in the day, and how does the Premier goal compare to your old rank?] [OWNER: solo queue or with a stack?]',
+      ],
+    },
+    next: {
+      heading: "what's next",
+      lead: (game: string): string => `${game} is up next.`,
+      body: '[OWNER: is yak2peak running right now or paused? If paused, say what it is waiting on and roughly when it picks back up.]',
+    },
+  },
   covers: {
     intro: 'folk songs and chill.',
     // provisional — not yak-voice gated; user reviews at QA
