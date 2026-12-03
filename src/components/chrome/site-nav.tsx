@@ -54,7 +54,7 @@ export function SiteNav(): React.JSX.Element {
         </Link>
 
         <div className="flex items-center gap-1 max-sm:contents sm:gap-2">
-          <ul className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-full max-sm:justify-between sm:gap-2">
+          <ul className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-[calc(100%+0.5rem)] max-sm:justify-between sm:gap-2">
             {NAV_LINKS.map((link) => {
               const active = isActive(pathname, link.href)
               return (
