@@ -7,7 +7,7 @@ describe('site-routes', () => {
   })
 
   it('lists every public route', () => {
-    expect(siteRoutes()).toEqual(['/', '/about', '/covers', '/yak2peak', '/privacy'])
+    expect(siteRoutes()).toEqual(['/', '/about', '/covers', '/yak2peak', '/privacy', '/contact'])
   })
 
   it('resolves a route to its absolute url, the root to the bare origin', () => {
@@ -19,7 +19,7 @@ describe('site-routes', () => {
     const now = new Date('2026-07-28T00:00:00.000Z')
     const entries = buildSitemap(now)
     expect(entries[0]).toEqual({ url: 'https://carsickyak.crawfordyoung.dev', lastModified: now })
-    expect(entries).toHaveLength(5)
+    expect(entries).toHaveLength(6)
     for (const entry of entries) {
       expect(entry.url.startsWith('https://carsickyak.crawfordyoung.dev')).toBe(true)
       expect(entry.url.endsWith('/')).toBe(false)

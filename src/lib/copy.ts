@@ -78,6 +78,22 @@ export const copy = {
     attribution: 'made by Crawford Young',
     // not yak-voice gated — a legal-page label, kept plain on purpose
     privacyLabel: 'privacy',
+    contactLabel: 'contact',
+  },
+  contact: {
+    pageTitle: 'contact',
+    emailLabel: 'email',
+    emailLead: 'questions about the site or the channel:',
+    privacyLead: 'for privacy requests, see the',
+    privacyLinkLabel: 'privacy policy',
+    scheduleHeading: 'stream schedule',
+    scheduleIntro: 'live on twitch:',
+    scheduleTimes: [
+      'Monday 8:00PM–10:00PM EST',
+      'Wednesday 8:00PM–10:00PM EST',
+      'Saturday 2:00PM–5:00PM EST',
+    ],
+    socialsHeading: 'elsewhere',
   },
   notFound: {
     line: "Wrong turn. This page doesn't exist.",
@@ -172,6 +188,7 @@ export const copy = {
     about:
       'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
     covers: 'Folk covers recorded live on stream.',
+    contact: 'How to reach CarsickYak: email, social links, and the Twitch stream schedule.',
     privacy:
       'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',
   },

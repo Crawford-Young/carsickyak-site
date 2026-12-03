@@ -2,25 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { copy } from '@/lib/copy'
-import { TWITCH_CHANNEL_URL, YOUTUBE_CHANNEL_URL } from '@/lib/links'
+import { SOCIALS } from '@/lib/links'
 import { Separator } from '@/lib/ui'
 
 const WATERMARK_SIZE_PX = 64
 const PORTFOLIO_URL = 'https://crawfordyoung.dev'
-
-interface SocialLink {
-  readonly label: string
-  readonly href: string
-}
-
-const SOCIALS: readonly SocialLink[] = [
-  { label: 'twitch', href: TWITCH_CHANNEL_URL },
-  { label: 'youtube', href: YOUTUBE_CHANNEL_URL },
-  { label: 'instagram', href: 'https://www.instagram.com/carsickyak/' },
-  { label: 'tiktok', href: 'https://www.tiktok.com/@carsick_yak' },
-  { label: 'threads', href: 'https://www.threads.net/@carsickyak' },
-  { label: 'x', href: 'https://x.com/CarsickYak' },
-]
 
 export function SiteFooter(): React.JSX.Element {
   return (
@@ -82,6 +68,12 @@ export function SiteFooter(): React.JSX.Element {
             className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
           >
             {copy.footer.privacyLabel}
+          </Link>
+          <Link
+            href="/contact"
+            className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+          >
+            {copy.footer.contactLabel}
           </Link>
         </p>
       </div>

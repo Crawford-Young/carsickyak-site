@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { copy } from '@/lib/copy'
+import { CONTACT_EMAIL } from '@/lib/links'
 import { pageMetadata } from '@/lib/page-metadata'
 
 export const metadata: Metadata = pageMetadata({
@@ -13,7 +14,6 @@ const ADS_SETTINGS_URL = 'https://www.google.com/settings/ads'
 const ABOUT_ADS_URL = 'https://www.aboutads.info/choices/'
 const GOOGLE_AD_POLICIES_URL = 'https://policies.google.com/technologies/ads'
 const GOOGLE_PRIVACY_URL = 'https://policies.google.com/privacy'
-const CONTACT_EMAIL = 'hello@crawfordyoung.dev'
 
 const LINK_CLASS = 'text-foreground underline underline-offset-4'
 

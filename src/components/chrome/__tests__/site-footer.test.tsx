@@ -53,6 +53,15 @@ describe('SiteFooter', () => {
     )
   })
 
+  it('links to the contact page', () => {
+    render(<SiteFooter />)
+
+    expect(screen.getByRole('link', { name: copy.footer.contactLabel })).toHaveAttribute(
+      'href',
+      '/contact',
+    )
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = render(<SiteFooter />)
 
