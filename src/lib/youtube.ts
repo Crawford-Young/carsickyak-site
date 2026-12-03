@@ -80,7 +80,7 @@ export async function getLatestVideos(): Promise<VideoSummary[]> {
  * result — both used to collapse to `[]`.
  */
 export type CoverVideosResult =
-  { readonly ok: true; readonly videos: VideoSummary[] } | { readonly ok: false }
+  { readonly ok: true; readonly videos: readonly VideoSummary[] } | { readonly ok: false }
 
 export async function getCoverVideos(): Promise<CoverVideosResult> {
   try {

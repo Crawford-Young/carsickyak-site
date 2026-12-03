@@ -66,12 +66,12 @@ describe('CoversPage', () => {
     )
   })
 
-  it('says there are no covers yet, with a channel link, when the fetch succeeded but is empty', async () => {
+  it('says there are no covers to show, with a channel link, when the fetch succeeded but is empty', async () => {
     getCoverVideosMock.mockResolvedValue({ ok: true, videos: [] })
 
     render(await CoversPage())
 
-    expect(screen.getByText('No covers yet.')).toBeInTheDocument()
+    expect(screen.getByText('No covers to show.')).toBeInTheDocument()
     expect(screen.queryByText(/couldn.t load/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/coming soon|up yet|return|back soon/i)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
@@ -86,7 +86,7 @@ describe('CoversPage', () => {
     render(await CoversPage())
 
     expect(screen.getByText(/Couldn.t load the covers right now\./)).toBeInTheDocument()
-    expect(screen.queryByText(/no covers yet/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/no covers to show/i)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: copy.covers.emptyCta })).toHaveAttribute(
       'href',
       YOUTUBE_CHANNEL_URL,

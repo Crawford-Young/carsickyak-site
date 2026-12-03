@@ -255,6 +255,19 @@ describe('getCoverVideos', () => {
     expect(loggerErrorMock).not.toHaveBeenCalled()
   })
 
+  it('returns { ok: false } and logs when the payload fails schema validation', async () => {
+    stubYoutubeEnv()
+    server.use(http.get(PLAYLIST_ITEMS_URL, () => HttpResponse.json({ nope: true })))
+
+    const { getCoverVideos } = await loadYoutube()
+
+    await expect(getCoverVideos()).resolves.toEqual({ ok: false })
+    expect(loggerErrorMock).toHaveBeenCalledWith(
+      { error: expect.any(Error) },
+      'getCoverVideos failed',
+    )
+  })
+
   it('returns { ok: false } and logs when the playlistItems request fails', async () => {
     stubYoutubeEnv()
     server.use(http.get(PLAYLIST_ITEMS_URL, () => new HttpResponse(null, { status: 500 })))
