@@ -27,7 +27,6 @@ export function HomeIntro(): React.JSX.Element {
           </a>{' '}
           {intro.stream}
         </p>
-        <p>{intro.schedule}</p>
         <p>
           {intro.sitePointer}{' '}
           <Link href={YAK2PEAK_HREF} className={LINK_CLASS}>

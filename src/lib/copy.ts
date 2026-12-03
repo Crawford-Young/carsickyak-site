@@ -23,13 +23,11 @@ export const copy = {
       'CarsickYak started as gaming. The music, poems, philosophy, fitness and building came after, and the gaming stayed. The approach is the same for all of it: show up and let it play out. [OWNER: why self growth — what it means here, and how the channel got from gaming to all of this]',
     twitchLabel: 'Twitch',
     stream:
-      'is where the live part happens. A stream might be a yak2peak ranked climb, folk songs and chill, or a variety night. [OWNER: what a typical stream looks like, start to finish, and what is on the schedule these days] Chat has one rule: no bringing negative value — bringing others down, spamming. [OWNER: community rituals worth naming — recurring bits, channel point rewards, chat traditions]',
-    schedule:
-      "Live Monday and Wednesday, 8–10PM EST, and Saturday, 2–5PM EST. Sometimes Tuesday or Friday too, 8–10PM (if I'm not outside touching grass). The live badge on this page shows whether I'm on right now.",
+      "is where the live part happens. Streams there have been yak2peak ranked climbs, folk songs and chill, and variety nights; yak2peak and the folk streams are both paused. The live badge on this page shows whether I'm on right now. [OWNER: what a typical stream looks like, start to finish] Chat has one rule: no bringing negative value — bringing others down, spamming. [OWNER: community rituals worth naming — recurring bits, channel point rewards, chat traditions]",
     sitePointer: 'The rest of the site goes further into each part.',
     yak2peakLabel: 'yak2peak',
     yak2peak:
-      'is a challenge where I try to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. The page keeps the full ladder: every game, its goal, and where each climb ended up.',
+      'is a challenge to reach my peak rank in games I used to be good at — new accounts, old games, one ladder at a time. The page keeps the full ladder: every game, its goal, and where each climb ended up.',
     coversLabel: 'covers',
     covers: 'is folk songs and chill: folk covers, each one linking out to YouTube.',
     aboutLabel: 'about',
