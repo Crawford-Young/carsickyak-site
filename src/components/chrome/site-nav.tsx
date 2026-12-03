@@ -34,7 +34,7 @@ export function SiteNav(): React.JSX.Element {
 
   return (
     <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6">
+      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/brand/cy-mark-mono-dark.svg"
@@ -53,8 +53,8 @@ export function SiteNav(): React.JSX.Element {
           <span className="font-serif text-lg font-semibold tracking-tight">CarsickYak</span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <ul className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 max-sm:contents sm:gap-2">
+          <ul className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-full max-sm:justify-between sm:gap-2">
             {NAV_LINKS.map((link) => {
               const active = isActive(pathname, link.href)
               return (
@@ -64,8 +64,8 @@ export function SiteNav(): React.JSX.Element {
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'text-foreground rounded-md px-3 py-2 text-sm font-medium'
-                        : 'text-muted-foreground hover:text-foreground rounded-md px-3 py-2 text-sm font-medium transition-colors'
+                        ? 'text-foreground rounded-md px-3 py-2 text-sm font-medium max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-2'
+                        : 'text-muted-foreground hover:text-foreground rounded-md px-3 py-2 text-sm font-medium transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-2'
                     }
                   >
                     {link.label}
