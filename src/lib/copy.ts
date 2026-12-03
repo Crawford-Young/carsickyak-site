@@ -67,7 +67,7 @@ export const copy = {
     // provisional — not yak-voice gated; user reviews at QA. Facts: meta.covers
     // and the tiles linking out to YouTube (cover-grid.tsx).
     standing:
-      'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+      'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
     // provisional — not yak-voice gated; user reviews at QA. Names what
     // happened (the feed failed); never promises future content.
     empty: 'No covers to show right now.',
@@ -87,7 +87,7 @@ export const copy = {
       'Folk streams on Twitch go out titled “folk songs and chill.” Streams run Monday and Wednesday 8:00–10:00PM EST, Saturday 2:00–5:00PM EST, and the occasional Tuesday or Friday (if I’m not outside touching grass). [OWNER: is there a set day for folk streams? are they running right now, or on a break?]',
       'Every card links to the full video on YouTube, and each title names the song and the artist it’s by. [OWNER: how does a song make the list — one you already love, a chat request, or whatever you’re learning that week?] [OWNER: is there a song or an artist you keep meaning to get to?]',
       'I play five instruments. [OWNER: which five, and which ones show up on these covers?] I also built my own tuner app. It started as me wanting a tuner off my phone and turned into a spot to keep all my music stuff. [OWNER: how did you learn to play — lessons, by ear, at camp, something else?]',
-      'Paradise Falls is an original, not a cover. [OWNER: covers only, or covers and originals?] The poem came first, written in summer 2024, my last summer at Camp Rockmont, about committing to the next stop in life without knowing what it is. Paradise Falls is also a real cliff-jumping spot in North Carolina. I’m terrified of heights and jumped anyway. The song came after.',
+      'This page is covers only, so originals like Paradise Falls aren’t here. The poem came first, written in summer 2024, my last summer at Camp Rockmont, about committing to the next stop in life without knowing what it is. Paradise Falls is also a real cliff-jumping spot in North Carolina. I’m terrified of heights and jumped anyway. The song came after.',
     ],
     songs: {
       'all-the-debts-i-owe-caamp':
@@ -213,7 +213,7 @@ export const copy = {
       'yak2peak — a challenge where I try to reach my peak rank in games I used to be good at. The full ladder: done, doing, next.',
     about:
       'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
-    covers: 'Folk covers recorded live on stream.',
+    covers: 'Folk covers by CarsickYak, each linking to the full video on YouTube.',
     contact: 'How to reach CarsickYak: email, social links, and the Twitch stream schedule.',
     privacy:
       'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',

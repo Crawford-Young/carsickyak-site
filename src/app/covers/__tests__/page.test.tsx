@@ -50,7 +50,7 @@ describe('CoversPage', () => {
 
     expect(
       screen.getByText(
-        'Folk covers recorded live on stream. Each one opens the full video on YouTube, where the rest of the channel lives too.',
+        'Folk covers. Each one opens the full video on YouTube, where the rest of the channel lives too.',
       ),
     ).toBeInTheDocument()
   })
