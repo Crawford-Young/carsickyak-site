@@ -19,11 +19,49 @@ describe('Yak2PeakPage', () => {
     expect(screen.getByText(copy.yak2peak.intro)).toBeInTheDocument()
   })
 
+  it('explains how the challenge works from the copy source', () => {
+    render(<Yak2PeakPage />)
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: copy.yak2peakPage.howItWorks.heading }),
+    ).toBeInTheDocument()
+    for (const paragraph of copy.yak2peakPage.howItWorks.paragraphs) {
+      expect(screen.getByText(paragraph)).toBeInTheDocument()
+    }
+  })
+
+  it('words the series as paused — no prose or status line claims a climb is live now', () => {
+    const { howItWorks, status, next } = copy.yak2peakPage
+    const prose = [
+      ...howItWorks.paragraphs,
+      status.doing('Gold', 'Diamond'),
+      status.doingUnranked('Diamond'),
+      next.lead('Valorant'),
+      next.body,
+    ].join(' ')
+
+    expect(prose).not.toMatch(/\bnow\b|\bhappen\b|\bup next\b|running right now/i)
+    expect(next.body).toMatch(/\bpaused\b/)
+    expect(next.lead('Valorant')).toBe('Valorant was next in line.')
+  })
+
   it('renders the ladder of real games from the ranks data', () => {
     render(<Yak2PeakPage />)
 
-    expect(screen.getByText('Rocket League')).toBeInTheDocument()
-    expect(screen.getByText('Valorant')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: copy.yak2peakLadder.doneHeading }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText('Rocket League').length).toBeGreaterThan(0)
+  })
+
+  it('renders a write-up for each real game under the ladder', () => {
+    render(<Yak2PeakPage />)
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: copy.yak2peakPage.gamesHeading }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('article', { name: 'Rocket League' })).toBeInTheDocument()
+    expect(screen.getByRole('article', { name: 'Valorant' })).toBeInTheDocument()
   })
 
   it('exposes page metadata from the gated copy source', () => {
