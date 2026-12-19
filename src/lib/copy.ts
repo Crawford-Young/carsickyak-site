@@ -1,14 +1,14 @@
 /**
  * Every user-facing string the site authors, gated through the yak-voice
- * acceptance round (W1 T8, 2026-07-24). Pages and components consume
- * from here so copy reruns touch one file. Exception: error surfaces use
- * `@crawfordyoung/ui` RouteErrorFallback's built-in default labels — library
- * copy stays the library's.
+ * acceptance round (W1 T8, 2026-07-24; bio/hero aligned 2026-12-19). Pages and
+ * components consume from here so copy reruns touch one file. Exception: error
+ * surfaces use `@crawfordyoung/ui` RouteErrorFallback's built-in default labels
+ * — library copy stays the library's.
  */
 export const copy = {
   hero: {
-    headline: 'A community built on self growth.',
-    subline: 'music, poems, philosophy, fitness, building apps and games — and yes, still gaming.',
+    headline: 'chief vibe officer',
+    subline: 'Philosophy and games with friends.',
   },
   live: {
     liveLabel: 'live — come hang',
@@ -33,8 +33,8 @@ export const copy = {
     pageTitle: 'about',
     bio: {
       name: 'CarsickYak',
-      tagline: 'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd',
-      line: 'Ranked grinder, but not taking it too seriously.',
+      tagline: 'chief vibe officer',
+      line: 'Philosophy and games with friends.',
     },
     quote: {
       text: 'In the midst of winter I found there was within me an invincible summer.',
@@ -187,11 +187,10 @@ export const copy = {
     },
   },
   meta: {
-    home: 'CarsickYak — gaming, folk covers, and self growth.',
+    home: 'CarsickYak — chief vibe officer. Philosophy and games with friends.',
     yak2peak:
       'yak2peak — a challenge where I try to reach my peak rank in games I used to be good at. The full ladder: done, doing, next.',
-    about:
-      'Gamer, Coder, Philosopher, Writer, Outdoorsman, Musician, Athlete, Nerd. The person behind CarsickYak.',
+    about: 'chief vibe officer. Philosophy and games with friends.',
     contact: 'How to reach CarsickYak: email and social links.',
     covers: 'Folk covers by CarsickYak, each linking to the full video on YouTube.',
     privacy:
