@@ -10,29 +10,9 @@ export const metadata: Metadata = pageMetadata({
   description: copy.meta.about,
 })
 
-interface Photo {
-  readonly src: string
-  readonly alt: string
-}
-
-const PHOTOS: readonly Photo[] = [
-  {
-    src: '/photos/cy-photo-misty-forest.jpeg',
-    alt: 'Mist drifting through a dense evergreen forest at first light',
-  },
-  {
-    src: '/photos/cy-photo-tent-sunrise.jpeg',
-    alt: 'A backpacking tent pitched on a ridge as the sun rises over the mountains',
-  },
-  {
-    src: '/photos/cy-photo-storm-light.jpeg',
-    alt: 'Golden storm light breaking over a dark mountain ridgeline',
-  },
-]
-
 export default function AboutPage(): React.JSX.Element {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16">
       <section className="flex flex-col items-center text-center">
         <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           {copy.about.bio.name}
@@ -73,7 +53,7 @@ export default function AboutPage(): React.JSX.Element {
       </figure>
 
       <section className="mt-20 grid gap-4 sm:grid-cols-3">
-        {PHOTOS.map((photo) => (
+        {copy.about.photos.map((photo) => (
           <div key={photo.src} className="relative aspect-[4/5] overflow-hidden rounded-lg">
             <Image
               src={photo.src}

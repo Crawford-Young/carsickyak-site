@@ -6,6 +6,22 @@
  * — library copy stays the library's.
  */
 export const copy = {
+  nav: {
+    brand: 'CarsickYak',
+    primaryLabel: 'Primary navigation',
+    links: [
+      { href: '/', label: 'home' },
+      { href: '/yak2peak', label: 'yak2peak' },
+      { href: '/about', label: 'about' },
+      { href: '/covers', label: 'covers' },
+    ],
+  },
+  chrome: {
+    skipToContent: 'Skip to content',
+  },
+  themeToggle: {
+    label: 'toggle color theme',
+  },
   hero: {
     headline: 'chief vibe officer',
     subline: 'Philosophy and games with friends.',
@@ -16,9 +32,12 @@ export const copy = {
     offlineLabel: 'offline',
     // provisional — not yak-voice gated; user reviews at QA
     watchCta: 'watch now on Twitch',
+    // provisional — not yak-voice gated; user reviews at QA
+    latestDropLabel: 'latest upload',
   },
   // provisional — not yak-voice gated; user reviews at QA
   yak2peakTeaser: {
+    doing: 'currently climbing',
     latestDone: 'latest peak',
     queued: 'queued',
     goalPrefix: 'goal:',
@@ -49,6 +68,20 @@ export const copy = {
       heading: 'outside',
       body: 'Guitar, poems, camping in the rain. The part of the channel that happens off the sticks.',
     },
+    photos: [
+      {
+        src: '/photos/cy-photo-misty-forest.jpeg',
+        alt: 'Mist drifting through a dense evergreen forest at first light',
+      },
+      {
+        src: '/photos/cy-photo-tent-sunrise.jpeg',
+        alt: 'A backpacking tent pitched on a ridge as the sun rises over the mountains',
+      },
+      {
+        src: '/photos/cy-photo-storm-light.jpeg',
+        alt: 'Golden storm light breaking over a dark mountain ridgeline',
+      },
+    ],
   },
   yak2peak: {
     intro: 'A challenge where I try to reach my peak rank in games I used to be good at.',
@@ -57,9 +90,10 @@ export const copy = {
   yak2peakLadder: {
     pageTitle: 'yak2peak',
     doneHeading: 'done',
-    doingHeading: 'doing',
+    doingHeading: 'currently climbing',
     queuedHeading: 'queued',
     goalPrefix: 'goal',
+    empty: 'No climbs tracked yet.',
   },
   covers: {
     intro: 'folk songs and chill.',

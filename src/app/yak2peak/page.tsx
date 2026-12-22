@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Yak2PeakPage(): React.JSX.Element {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 className="font-serif text-4xl font-semibold tracking-tight">
         {copy.yak2peakLadder.pageTitle}
       </h1>

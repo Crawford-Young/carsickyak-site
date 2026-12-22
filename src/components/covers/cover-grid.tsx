@@ -26,7 +26,7 @@ export function CoverGrid({ videos, loadFailed = false }: CoverGridProps): React
           href={YOUTUBE_CHANNEL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground underline underline-offset-4"
+          className="text-foreground focus-visible:ring-ring rounded underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {copy.covers.emptyCta}
         </a>
@@ -38,23 +38,25 @@ export function CoverGrid({ videos, loadFailed = false }: CoverGridProps): React
     <ul className="mt-12 grid gap-8 sm:grid-cols-2">
       {videos.map((video, index) => (
         <li key={video.videoId}>
-          <article className="border-border/60 group overflow-hidden rounded-lg border transition-colors">
+          <article className="border-border/60 group rounded-lg border transition-colors">
             <a
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block focus-visible:outline-none"
+              className="focus-visible:ring-ring block rounded-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              <div className="relative aspect-video overflow-hidden">
-                <Image
-                  src={video.thumbnailUrl}
-                  alt=""
-                  fill
-                  unoptimized
-                  priority={index < ABOVE_FOLD_THUMBNAIL_COUNT}
-                  sizes="(min-width: 640px) 45vw, 90vw"
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
+              <div className="bg-muted relative aspect-video overflow-hidden rounded-t-lg">
+                {video.thumbnailUrl ? (
+                  <Image
+                    src={video.thumbnailUrl}
+                    alt=""
+                    fill
+                    unoptimized
+                    priority={index < ABOVE_FOLD_THUMBNAIL_COUNT}
+                    sizes="(min-width: 640px) 45vw, 90vw"
+                    className="object-cover transition-transform group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                ) : null}
               </div>
               <p className="line-clamp-2 p-4 text-base font-medium">{video.title}</p>
             </a>

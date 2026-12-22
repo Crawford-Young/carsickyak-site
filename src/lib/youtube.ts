@@ -61,7 +61,7 @@ async function fetchPlaylist(playlistId: string, maxResults: number): Promise<Vi
     videoId: item.snippet.resourceId.videoId,
     title: item.snippet.title,
     publishedAt: item.snippet.publishedAt,
-    thumbnailUrl: item.snippet.thumbnails.high?.url ?? item.snippet.thumbnails.medium?.url ?? '',
+    thumbnailUrl: item.snippet.thumbnails.medium?.url ?? item.snippet.thumbnails.high?.url ?? '',
     url: `https://www.youtube.com/watch?v=${item.snippet.resourceId.videoId}`,
   }))
 }

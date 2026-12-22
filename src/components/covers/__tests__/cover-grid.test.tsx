@@ -76,6 +76,21 @@ describe('CoverGrid', () => {
     expect(thumbs[4]).toHaveAttribute('loading', 'lazy')
   })
 
+  it('renders a clean placeholder instead of an img when thumbnailUrl is empty', () => {
+    const video: VideoSummary = {
+      videoId: 'id0',
+      title: 'Cover 0',
+      publishedAt: '2026-07-20T00:00:00Z',
+      thumbnailUrl: '',
+      url: 'https://www.youtube.com/watch?v=id0',
+    }
+    render(<CoverGrid videos={[video]} />)
+
+    const card = screen.getByRole('link', { name: /Cover 0/ })
+    expect(within(card).queryByRole('img')).not.toBeInTheDocument()
+    expect(card.querySelector('.bg-muted.aspect-video')).not.toBeNull()
+  })
+
   it('has no accessibility violations when populated', async () => {
     const { container } = render(<CoverGrid videos={makeVideos(3)} />)
 

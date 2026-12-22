@@ -54,6 +54,21 @@ describe('ContentStrip', () => {
     expect(screen.getAllByRole('link')).toHaveLength(6)
   })
 
+  it('renders a clean placeholder instead of an img when thumbnailUrl is empty', () => {
+    const video: VideoSummary = {
+      videoId: 'id0',
+      title: 'Video 0',
+      publishedAt: '2026-07-20T00:00:00Z',
+      thumbnailUrl: '',
+      url: 'https://www.youtube.com/watch?v=id0',
+    }
+    render(<ContentStrip videos={[video]} />)
+
+    const card = screen.getByRole('link', { name: /Video 0/ })
+    expect(within(card).queryByRole('img')).not.toBeInTheDocument()
+    expect(card.querySelector('.bg-muted.aspect-video')).not.toBeNull()
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = render(<ContentStrip videos={makeVideos(3)} />)
 

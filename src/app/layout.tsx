@@ -60,6 +60,12 @@ export default function RootLayout({
       <body className="bg-background text-foreground flex min-h-full flex-col font-sans">
         <link rel="preconnect" href="https://i.ytimg.com" />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <a
+            href="#main-content"
+            className="bg-background text-foreground focus:ring-ring sr-only rounded-md px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:ring-2 focus:ring-offset-2 focus:outline-none"
+          >
+            {copy.chrome.skipToContent}
+          </a>
           <SiteNav />
           <div className="flex-1">{children}</div>
           <SiteFooter />

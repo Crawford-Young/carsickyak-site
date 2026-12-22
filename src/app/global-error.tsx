@@ -1,5 +1,6 @@
 'use client'
 
+import './globals.css'
 import { RouteErrorFallback } from '@/lib/ui'
 
 interface GlobalErrorProps {
@@ -12,7 +13,7 @@ interface GlobalErrorProps {
 // nav is gone, so it passes homeHref to give the stranded user a way out.
 export default function GlobalError({ error, reset }: GlobalErrorProps): React.JSX.Element {
   return (
-    <html lang="en">
+    <html lang="en" className="theme-carsickyak">
       <body>
         <RouteErrorFallback error={error} reset={reset} homeHref="/" />
       </body>

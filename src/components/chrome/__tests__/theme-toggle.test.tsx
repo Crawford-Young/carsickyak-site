@@ -13,6 +13,7 @@ vi.mock('next-themes', () => ({
 }))
 
 import { ThemeToggle } from '@/components/chrome/theme-toggle'
+import { TooltipProvider } from '@/lib/ui'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -23,7 +24,11 @@ describe('ThemeToggle', () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'light', setTheme: setThemeMock })
     const user = userEvent.setup()
 
-    render(<ThemeToggle />)
+    render(
+      <TooltipProvider>
+        <ThemeToggle />
+      </TooltipProvider>,
+    )
     await user.click(screen.getByRole('button', { name: /theme/i }))
 
     expect(setThemeMock).toHaveBeenCalledWith('dark')
@@ -33,7 +38,11 @@ describe('ThemeToggle', () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'dark', setTheme: setThemeMock })
     const user = userEvent.setup()
 
-    render(<ThemeToggle />)
+    render(
+      <TooltipProvider>
+        <ThemeToggle />
+      </TooltipProvider>,
+    )
     await user.click(screen.getByRole('button', { name: /theme/i }))
 
     expect(setThemeMock).toHaveBeenCalledWith('light')
@@ -42,7 +51,11 @@ describe('ThemeToggle', () => {
   it('has no accessibility violations', async () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'light', setTheme: setThemeMock })
 
-    const { container } = render(<ThemeToggle />)
+    const { container } = render(
+      <TooltipProvider>
+        <ThemeToggle />
+      </TooltipProvider>,
+    )
 
     expect(await axe(container)).toHaveNoViolations()
   })

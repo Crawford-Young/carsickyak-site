@@ -23,7 +23,7 @@ export function SiteFooter(): React.JSX.Element {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
                 >
                   {social.label}
                 </Link>
@@ -54,24 +54,24 @@ export function SiteFooter(): React.JSX.Element {
           second navigation landmark in one footer is an axe smell and breaks
           strict-mode getByRole('navigation') in the e2e suite.
         */}
-        <p className="text-muted-foreground flex items-center gap-4 text-sm">
+        <p className="text-muted-foreground flex flex-wrap items-center justify-center gap-4 gap-y-2 text-sm">
           <Link
             href={PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+            className="hover:text-foreground focus-visible:ring-ring rounded underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           >
             {copy.footer.attribution}
           </Link>
           <Link
             href="/privacy"
-            className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+            className="hover:text-foreground focus-visible:ring-ring rounded underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           >
             {copy.footer.privacyLabel}
           </Link>
           <Link
             href="/contact"
-            className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+            className="hover:text-foreground focus-visible:ring-ring rounded underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           >
             {copy.footer.contactLabel}
           </Link>
