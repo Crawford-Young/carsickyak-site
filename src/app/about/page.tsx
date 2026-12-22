@@ -19,7 +19,7 @@ export default function AboutPage(): React.JSX.Element {
         </h1>
         <p className="text-muted-foreground mt-4 max-w-xl text-base">{copy.about.bio.tagline}</p>
         <p className="mt-6 text-lg">{copy.about.bio.line}</p>
-        <p className="mt-8 font-serif text-2xl font-semibold tracking-tight">
+        <p className="mt-8 font-serif text-2xl font-semibold tracking-tight text-balance">
           {copy.about.philosophy}
         </p>
       </section>

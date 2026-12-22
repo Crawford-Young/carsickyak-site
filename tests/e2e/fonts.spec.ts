@@ -45,3 +45,14 @@ for (const route of ROUTES) {
     })
   }
 }
+
+// The ui error page renders an h1 with no font class of its own, and nothing in
+// the app can trigger it on demand, so a bare h1 stands in for it.
+test('an h1 without a font class is still serif', async ({ page }) => {
+  await page.goto('/privacy')
+  const family = await page.evaluate(() => {
+    const heading = document.body.appendChild(document.createElement('h1'))
+    return getComputedStyle(heading).fontFamily
+  })
+  expect(family).toContain(HEADING_FONT)
+})
