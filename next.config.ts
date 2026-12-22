@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  experimental: {
+    // Dependabot owns upgrades. Left on, `next dev` writes a block into AGENTS.md telling agents
+    // to follow whatever upgrade reminder the CLI prints.
+    agentUpgrade: false,
+  },
   async headers() {
     return [
       {

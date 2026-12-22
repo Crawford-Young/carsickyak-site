@@ -5,7 +5,6 @@
 /* @import must precede every other statement or Vite (Storybook) silently drops it. */
 @config '../../tailwind.config.ts';
 @source '../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}';
-@source '../../node_modules/@crawfordyoung/ui/dist/index.mjs';
 
 :root.theme-carsickyak {
   --accent-text: 150 73 24;
