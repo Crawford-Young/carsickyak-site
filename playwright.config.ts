@@ -25,6 +25,9 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     env: {
+      // Stands in for the YouTube feed so e2e has video cards to look at.
+      NODE_OPTIONS:
+        `${process.env.NODE_OPTIONS ?? ''} --require ./tests/e2e/fixtures/youtube-feed.cjs`.trim(),
       TWITCH_CLIENT_ID: process.env.TWITCH_CLIENT_ID ?? 'playwright-twitch-id',
       TWITCH_CLIENT_SECRET: process.env.TWITCH_CLIENT_SECRET ?? 'playwright-twitch-secret',
       YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY ?? 'playwright-youtube-key',

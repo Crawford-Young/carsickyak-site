@@ -43,9 +43,9 @@ const GROUPS: readonly GroupConfig[] = [
 
 function rankDisplay(entry: RankEntry): string {
   if (entry.status === 'done') {
-    return entry.currentRank === entry.peakGoal
+    return entry.currentRank === null || entry.currentRank === entry.peakGoal
       ? entry.peakGoal
-      : `${entry.peakGoal} ${ARROW} ${entry.currentRank}`
+      : `${entry.currentRank} (${copy.yak2peakLadder.goalPrefix} ${entry.peakGoal})`
   }
   if (entry.status === 'doing') {
     return `${entry.currentRank ?? NO_RANK_PLACEHOLDER} ${ARROW} ${entry.peakGoal}`

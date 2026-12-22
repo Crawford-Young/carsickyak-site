@@ -54,6 +54,15 @@ describe('ContentStrip', () => {
     expect(screen.getAllByRole('link')).toHaveLength(6)
   })
 
+  it('pads a wrapper, not the clamped title, so no third line shows in the padding', () => {
+    render(<ContentStrip videos={makeVideos(1)} />)
+
+    const title = screen.getByText('Video 0')
+    expect(title).toHaveClass('line-clamp-2')
+    expect(title.className).not.toMatch(/(^|\s)p[trblxy]?-/)
+    expect(title.parentElement).toHaveClass('p-4')
+  })
+
   it('renders a clean placeholder instead of an img when thumbnailUrl is empty', () => {
     const video: VideoSummary = {
       videoId: 'id0',

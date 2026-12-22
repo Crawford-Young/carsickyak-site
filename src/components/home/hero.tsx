@@ -20,7 +20,8 @@ export function Hero(): React.JSX.Element {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div aria-hidden className="absolute inset-0 bg-black/60" />
+        {/* Forced colors would turn this scrim light and wash out the light wordmark. */}
+        <div aria-hidden className="absolute inset-0 bg-black/60 forced-color-adjust-none" />
         <div className="relative flex flex-col items-center gap-5">
           <Image
             src={HERO_LOCKUP}
