@@ -16,6 +16,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
   const [status, videos] = await Promise.all([getLiveStatus(), getLatestVideos()])
   return (
     <main id="main-content" className="flex flex-col pb-12">
+      <link rel="preconnect" href="https://i.ytimg.com" />
       <Hero />
       <LiveBand status={status} latestVideo={videos[0]} />
       <ContentStrip videos={videos} />

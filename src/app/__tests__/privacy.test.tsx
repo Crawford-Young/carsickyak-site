@@ -17,6 +17,29 @@ describe('PrivacyPage', () => {
     expect(screen.getAllByText(/DoubleClick/i).length).toBeGreaterThan(0)
   })
 
+  // No ad or ad script loads yet, so the policy may only say what "may" happen.
+  it('states advertising and advertising cookies as possible, not current', () => {
+    const { container } = render(<PrivacyPage />)
+    const text = container.textContent
+    for (const sentence of [
+      'This site may show ads served by Google.',
+      'Google is a third-party vendor and may use cookies to serve ads on this site.',
+      'cookie — may enable it and its partners to serve ads to you',
+      'Any use of cookies by third-party vendors on this site is governed by',
+      'Advertising cookies may be set by Google as described above.',
+      'any ads you see will simply be less relevant.',
+      'this concerns server logs and any advertising cookies.',
+    ]) {
+      expect(text).toContain(sentence)
+    }
+    expect(copy.meta.privacy).toContain('how advertising cookies may be used')
+  })
+
+  it('dates the current revision', () => {
+    render(<PrivacyPage />)
+    expect(screen.getByText('Effective December 22, 2026')).toBeInTheDocument()
+  })
+
   it('links to the Google ads opt-out', () => {
     render(<PrivacyPage />)
     expect(screen.getByRole('link', { name: /ads settings/i })).toHaveAttribute(

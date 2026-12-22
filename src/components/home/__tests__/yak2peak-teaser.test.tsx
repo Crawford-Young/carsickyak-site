@@ -1,10 +1,27 @@
 import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Yak2PeakTeaser } from '@/components/home/yak2peak-teaser'
 import { copy } from '@/lib/copy'
+import type * as ScheduleModule from '@/lib/stream-schedule'
 import type { RankEntry } from '@/lib/ranks'
+
+// The real module with a switchable `paused`, so both states are exercised.
+const schedule = vi.hoisted(() => ({ paused: true }))
+
+vi.mock('@/lib/stream-schedule', async (importOriginal) => {
+  const original = await importOriginal<typeof ScheduleModule>()
+  return {
+    ...original,
+    STREAM_SCHEDULE: {
+      ...original.STREAM_SCHEDULE,
+      get paused() {
+        return schedule.paused
+      },
+    },
+  }
+})
 
 const RANKS: readonly RankEntry[] = [
   { game: 'Rocket League', status: 'done', currentRank: 'Grand Champion', peakGoal: 'Champion' },
@@ -14,6 +31,30 @@ const RANKS: readonly RankEntry[] = [
 ]
 
 describe('Yak2PeakTeaser', () => {
+  beforeEach(() => {
+    schedule.paused = true
+  })
+
+  it('says yak2peak is on pause before the cards', () => {
+    render(<Yak2PeakTeaser ranks={RANKS} />)
+
+    const notice = screen.getByText('yak2peak and the folk streams are on pause.')
+    expect(
+      notice.compareDocumentPosition(screen.getByText('Overwatch')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('says nothing about a pause when the schedule is running', () => {
+    schedule.paused = false
+
+    render(<Yak2PeakTeaser ranks={RANKS} />)
+
+    expect(
+      screen.queryByText('yak2peak and the folk streams are on pause.'),
+    ).not.toBeInTheDocument()
+  })
+
   it('renders the gated section heading', () => {
     render(<Yak2PeakTeaser ranks={RANKS} />)
 

@@ -35,7 +35,7 @@ describe('LiveBadge', () => {
 
     render(<LiveBadge initialStatus={status} />)
 
-    expect(screen.getByText('offline')).toBeInTheDocument()
+    expect(screen.getByText('offline on Twitch')).toBeInTheDocument()
     expect(screen.queryByText(/back soon/)).not.toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
