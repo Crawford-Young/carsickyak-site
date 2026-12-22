@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // Port is configurable so concurrent sessions can run e2e on a fresh port without
-// reusing another session's dev server. `next dev` reads PORT from the env itself.
+// reusing another session's server. `next start` reads PORT from the env itself.
 // E2E_BASE_URL overrides both, so the compliance spec can run against the live
 // deployment (W6 production sweep) instead of a local server.
 const PORT = process.env.PORT ?? '3000'
@@ -20,10 +20,12 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm dev',
+    // A production build: `next dev` serves everything no-store, so the cache
+    // header assertions can only hold against `next start`.
+    command: 'pnpm build && pnpm start',
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 300000,
     env: {
       TWITCH_CLIENT_ID: process.env.TWITCH_CLIENT_ID ?? 'playwright-twitch-id',
       TWITCH_CLIENT_SECRET: process.env.TWITCH_CLIENT_SECRET ?? 'playwright-twitch-secret',

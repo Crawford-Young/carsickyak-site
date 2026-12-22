@@ -1,32 +1,12 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 import { copy } from '@/lib/copy'
 import { TWITCH_CHANNEL_URL } from '@/lib/links'
 import type { LiveStatus } from '@/lib/twitch'
 
-const POLL_INTERVAL_MS = 60_000
-
 interface LiveBadgeProps {
-  readonly initialStatus: LiveStatus
+  readonly status: LiveStatus
 }
 
-export function LiveBadge({ initialStatus }: LiveBadgeProps): React.JSX.Element {
-  const [status, setStatus] = useState<LiveStatus>(initialStatus)
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      void fetch('/api/live')
-        .then((res) => (res.ok ? (res.json() as Promise<LiveStatus>) : null))
-        .then((next) => {
-          if (next) setStatus(next)
-        })
-        .catch(() => undefined)
-    }, POLL_INTERVAL_MS)
-    return () => clearInterval(id)
-  }, [])
-
+export function LiveBadge({ status }: LiveBadgeProps): React.JSX.Element {
   if (!status.live) {
     return <span className="text-muted-foreground">{copy.live.offlineLabel}</span>
   }

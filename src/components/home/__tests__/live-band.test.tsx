@@ -1,20 +1,12 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { LiveBand } from '@/components/home/live-band'
 import { copy } from '@/lib/copy'
 import { TWITCH_CHANNEL_URL } from '@/lib/links'
 import type { LiveStatus } from '@/lib/twitch'
 import type { VideoSummary } from '@/lib/youtube'
-
-// Mock the client island so these tests stay a pure server-component render and
-// assert the SSR status prop that gets threaded into the island.
-vi.mock('@/components/live/live-badge', () => ({
-  LiveBadge: ({ initialStatus }: { initialStatus: LiveStatus }): React.JSX.Element => (
-    <span data-testid="live-badge">{initialStatus.live ? 'badge-live' : 'badge-offline'}</span>
-  ),
-}))
 
 const VIDEO: VideoSummary = {
   videoId: 'abc123',
@@ -24,11 +16,104 @@ const VIDEO: VideoSummary = {
   url: 'https://www.youtube.com/watch?v=abc123',
 }
 
+const POLL_INTERVAL_MS = 60_000
+const LIVE: LiveStatus = { live: true, title: 'Rocket League ranked to Champ' }
+const OFFLINE: LiveStatus = { live: false }
+
+function answer(status: LiveStatus): object {
+  return { ok: true, json: async () => status }
+}
+
+// By default the poll never answers, so a test sees the server-rendered status.
+const fetchMock = vi.fn()
+
+beforeEach(() => {
+  fetchMock.mockReset().mockReturnValue(new Promise(() => undefined))
+  vi.stubGlobal('fetch', fetchMock)
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
+
+async function renderPolled(status: LiveStatus): Promise<void> {
+  await act(async () => {
+    render(<LiveBand status={status} latestVideo={VIDEO} />)
+  })
+}
+
+function expectLiveBand(): void {
+  expect(screen.getByRole('link', { name: copy.live.liveLabel })).toBeInTheDocument()
+  expect(screen.getByText('Rocket League ranked to Champ')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: copy.live.watchCta })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: copy.live.latestDropLabel })).not.toBeInTheDocument()
+}
+
+function expectOfflineBand(): void {
+  expect(screen.getByText(copy.live.offlineLabel)).toBeInTheDocument()
+  expect(screen.queryByText('Rocket League ranked to Champ')).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: copy.live.watchCta })).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: copy.live.latestDropLabel })).toBeInTheDocument()
+}
+
+// The home page is prerendered, so the server status can be hours old: the badge,
+// title and links must all follow the polled one.
+describe('LiveBand polling', () => {
+  it('replaces stale live HTML with the offline band as soon as it mounts', async () => {
+    fetchMock.mockResolvedValue(answer(OFFLINE))
+
+    await renderPolled(LIVE)
+
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith('/api/live')
+    expectOfflineBand()
+  })
+
+  it('replaces stale offline HTML with the live band', async () => {
+    fetchMock.mockResolvedValue(answer(LIVE))
+
+    await renderPolled(OFFLINE)
+
+    expectLiveBand()
+  })
+
+  it('polls again every 60s until it unmounts', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+    fetchMock.mockResolvedValueOnce(answer(OFFLINE)).mockResolvedValue(answer(LIVE))
+    const { unmount } = render(<LiveBand status={OFFLINE} latestVideo={VIDEO} />)
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(POLL_INTERVAL_MS)
+    })
+
+    expectLiveBand()
+    unmount()
+    await vi.advanceTimersByTimeAsync(POLL_INTERVAL_MS)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps what is shown when the poll response is not ok', async () => {
+    fetchMock.mockResolvedValue({ ok: false })
+
+    await renderPolled(LIVE)
+
+    expectLiveBand()
+  })
+
+  it('keeps what is shown when the poll fetch rejects', async () => {
+    fetchMock.mockRejectedValue(new Error('network error'))
+
+    await renderPolled(LIVE)
+
+    expectLiveBand()
+  })
+})
+
 describe('LiveBand', () => {
-  it('mounts the live-badge island with the server-rendered status', () => {
+  it('renders the server status before the first poll answers', () => {
     render(<LiveBand status={{ live: false }} latestVideo={VIDEO} />)
 
-    expect(screen.getByTestId('live-badge')).toHaveTextContent('badge-offline')
+    expect(screen.getByText(copy.live.offlineLabel)).toBeInTheDocument()
   })
 
   it('when live, gives a prominent watch-now link to Twitch and shows the stream title', () => {

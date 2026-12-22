@@ -1,19 +1,42 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
 import { LiveBadge } from '@/components/live/live-badge'
 import { copy } from '@/lib/copy'
 import { TWITCH_CHANNEL_URL } from '@/lib/links'
 import type { LiveStatus } from '@/lib/twitch'
 import type { VideoSummary } from '@/lib/youtube'
 
+const POLL_INTERVAL_MS = 60_000
+
 interface LiveBandProps {
   readonly status: LiveStatus
   readonly latestVideo: VideoSummary | undefined
 }
 
-export function LiveBand({ status, latestVideo }: LiveBandProps): React.JSX.Element {
+export function LiveBand({ status: initialStatus, latestVideo }: LiveBandProps): React.JSX.Element {
+  const [status, setStatus] = useState<LiveStatus>(initialStatus)
+
+  useEffect(() => {
+    const poll = (): void => {
+      void fetch('/api/live')
+        .then((res) => (res.ok ? (res.json() as Promise<LiveStatus>) : null))
+        .then((next) => {
+          if (next) setStatus(next)
+        })
+        .catch(() => undefined)
+    }
+    // The page is prerendered, so `initialStatus` can be out of date already.
+    poll()
+    const id = setInterval(poll, POLL_INTERVAL_MS)
+    return () => clearInterval(id)
+  }, [])
+
   return (
     <section className="mx-auto flex w-full max-w-5xl justify-center px-6 py-6">
       <div className="bg-surface border-border/60 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border px-5 py-2.5 text-center text-sm">
-        <LiveBadge initialStatus={status} />
+        <LiveBadge status={status} />
         {status.live ? (
           <>
             {status.title ? (
