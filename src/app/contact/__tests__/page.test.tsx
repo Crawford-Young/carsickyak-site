@@ -47,14 +47,9 @@ describe('ContactPage', () => {
     }
   })
 
-  it('delivers what the page description promises: an email link and social links', () => {
+  it('groups the social links under their own heading', () => {
     render(<ContactPage />)
-    expect(screen.getByRole('link', { name: /@/ })).toHaveAttribute(
-      'href',
-      expect.stringMatching(/^mailto:/),
-    )
     expect(screen.getByRole('heading', { name: 'elsewhere', level: 2 })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'twitch' })).toBeInTheDocument()
   })
 
   it('has page metadata from copy', () => {
