@@ -43,24 +43,32 @@ test('polls /api/live and flips to the live label', async ({ page }) => {
       return schedule(handler, timeout, ...args)
     }) as typeof window.setInterval
   }, POLL_INTERVAL_MS)
+  // The badge also polls on mount, so the stream "starts" only after that first
+  // answer: the flip below can then only come from the interval.
+  let streaming = false
   await page.route('**/api/live', async (route) => {
     await route.fulfill({
-      json: {
-        live: true,
-        title: 'Live now',
-        gameName: 'Just Chatting',
-        startedAt: '2026-07-24T10:00:00Z',
-      },
+      json: streaming
+        ? {
+            live: true,
+            title: 'Live now',
+            gameName: 'Just Chatting',
+            startedAt: '2026-07-24T10:00:00Z',
+          }
+        : { live: false },
     })
   })
 
+  const mountPoll = page.waitForResponse('**/api/live')
   await page.goto('/')
+  await mountPoll
   await expect(page.getByText(copy.live.offlineLabel)).toBeVisible()
   // The offline label is server-rendered, so seeing it says nothing about
   // hydration. Advance only once the poll interval exists: runFor() yields
   // between fake timers, so a badge hydrating mid-advance schedules its first
   // poll past the window and the flip never happens (#62).
   await expect.poll(() => page.evaluate(() => window.livePollArmed)).toBe(true)
+  streaming = true
   await page.clock.runFor(POLL_ADVANCE_MS)
 
   await expect(page.getByText(copy.live.liveLabel).first()).toBeVisible()

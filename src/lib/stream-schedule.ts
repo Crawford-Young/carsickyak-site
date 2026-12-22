@@ -2,9 +2,10 @@
  * The Twitch stream schedule: one typed source for every page that shows it
  * (#70). The slots are the last published times; the Twitch panel they came
  * from is gone, so confirm them with the owner before setting `paused` to
- * false. `paused` hides the schedule wherever it renders; it is true while
- * yak2peak and the folk streams are on pause (owner ruling, 2026-12). Pure
- * module, safe for client and server.
+ * false. `paused` hides the schedule on /contact and shows the paused sentence
+ * there, on /yak2peak and on home; it is true while yak2peak and the folk
+ * streams are on pause (owner ruling, 2026-12). Pure module, safe for client
+ * and server.
  */
 import { copy } from '@/lib/copy'
 

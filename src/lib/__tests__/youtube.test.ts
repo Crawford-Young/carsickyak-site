@@ -72,6 +72,27 @@ afterEach(() => {
 })
 
 describe('getLatestVideos', () => {
+  // Next stores a cached fetch's url beside its body, so a key in the query
+  // string would be written to the data cache in plain text.
+  it('sends the API key in a header, never in the url', async () => {
+    stubYoutubeEnv()
+    let requestUrl = ''
+    let keyHeader: string | null = null
+    server.use(
+      http.get(PLAYLIST_ITEMS_URL, ({ request }) => {
+        requestUrl = request.url
+        keyHeader = request.headers.get('x-goog-api-key')
+        return HttpResponse.json({ items: [] })
+      }),
+    )
+    const { getLatestVideos } = await loadYoutube()
+
+    await getLatestVideos()
+
+    expect(keyHeader).toBe('test-youtube-key')
+    expect(requestUrl).not.toContain('test-youtube-key')
+  })
+
   it('maps snippet fields to VideoSummary, preferring 16:9 medium thumbnail and falling back to high/empty', async () => {
     stubYoutubeEnv()
     let requestedPlaylistId: string | null = null

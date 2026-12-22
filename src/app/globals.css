@@ -6,6 +6,21 @@
 @config '../../tailwind.config.ts';
 @source '../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}';
 
+/* Brand fonts. The doubled class outranks the ui package's :root and
+   .theme-carsickyak font declarations whatever the import order, on <html> and
+   on the Storybook wrapper alike. */
+.theme-carsickyak.theme-carsickyak {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+/* Page titles are serif, including the ui error page's, which sets no family. */
+@layer base {
+  h1 {
+    font-family: var(--font-serif);
+  }
+}
+
 :root.theme-carsickyak {
   --accent-text: 150 73 24;
 }

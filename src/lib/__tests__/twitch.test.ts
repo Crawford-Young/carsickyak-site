@@ -165,4 +165,21 @@ describe('getLiveStatus', () => {
 
     expect(tokenCalls).toBe(1)
   })
+
+  // The token POST carries the client secret: it must never reach Next's data cache.
+  it('requests the token with cache: no-store and no revalidate window', async () => {
+    server.use(
+      http.post(TOKEN_URL, () => HttpResponse.json({ access_token: 'tok', expires_in: 3600 })),
+      http.get(STREAMS_URL, () => HttpResponse.json({ data: [] })),
+    )
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+    const getLiveStatus = await loadTwitch()
+
+    await getLiveStatus()
+
+    const [, init] = fetchSpy.mock.calls.find(([input]) => input === TOKEN_URL) ?? []
+    expect(init).toMatchObject({ cache: 'no-store' })
+    expect(init).not.toHaveProperty('next')
+    fetchSpy.mockRestore()
+  })
 })

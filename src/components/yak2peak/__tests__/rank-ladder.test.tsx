@@ -37,7 +37,20 @@ describe('RankLadder', () => {
   it('shows a goal-exceeded treatment for a done game whose current rank passed its goal', () => {
     render(<RankLadder ranks={FULL} />)
 
-    expect(screen.getByText('Platinum → Diamond')).toBeInTheDocument()
+    expect(
+      screen.getByText(`Diamond (${copy.yak2peakLadder.goalPrefix} Platinum)`),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Platinum → Diamond')).not.toBeInTheDocument()
+  })
+
+  it('shows just the goal for a done game with no recorded rank', () => {
+    const unrecorded: readonly RankEntry[] = [
+      { game: 'Halo', status: 'done', currentRank: null, peakGoal: 'Onyx' },
+    ]
+
+    render(<RankLadder ranks={unrecorded} />)
+
+    expect(screen.getByText('Onyx')).toBeInTheDocument()
   })
 
   it('shows only the achieved rank for a done game that exactly met its goal', () => {

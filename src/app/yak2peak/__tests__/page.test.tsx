@@ -1,10 +1,51 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import Yak2PeakPage, { metadata } from '@/app/yak2peak/page'
 import { copy } from '@/lib/copy'
+import type * as ScheduleModule from '@/lib/stream-schedule'
+
+// The real module with a switchable `paused`, so both states are exercised.
+const schedule = vi.hoisted(() => ({ paused: true }))
+
+vi.mock('@/lib/stream-schedule', async (importOriginal) => {
+  const original = await importOriginal<typeof ScheduleModule>()
+  return {
+    ...original,
+    STREAM_SCHEDULE: {
+      ...original.STREAM_SCHEDULE,
+      get paused() {
+        return schedule.paused
+      },
+    },
+  }
+})
 
 describe('Yak2PeakPage', () => {
+  beforeEach(() => {
+    schedule.paused = true
+  })
+
+  it('says yak2peak is on pause before the ladder', () => {
+    render(<Yak2PeakPage />)
+
+    const notice = screen.getByText('yak2peak and the folk streams are on pause.')
+    expect(
+      notice.compareDocumentPosition(screen.getByText('Rocket League')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('says nothing about a pause when the schedule is running', () => {
+    schedule.paused = false
+
+    render(<Yak2PeakPage />)
+
+    expect(
+      screen.queryByText('yak2peak and the folk streams are on pause.'),
+    ).not.toBeInTheDocument()
+  })
+
   it('renders the page title as the top-level heading', () => {
     render(<Yak2PeakPage />)
 

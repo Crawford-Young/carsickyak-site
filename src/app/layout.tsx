@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Inter, Fraunces } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
 import './globals.css'
+import { fontVariables } from './fonts'
 import { SiteFooter } from '@/components/chrome/site-footer'
 import { SiteNav } from '@/components/chrome/site-nav'
 import { ThemeProvider } from '@/components/providers/theme-provider'
@@ -11,16 +11,6 @@ import { ADSENSE_ACCOUNT_META } from '@/lib/adsense'
 import { copy } from '@/lib/copy'
 import { SITE_NAME, SITE_OG_IMAGE, TITLE_TEMPLATE } from '@/lib/page-metadata'
 import { SITE_URL } from '@/lib/site-routes'
-
-const inter = Inter({
-  variable: '--font-sans',
-  subsets: ['latin'],
-})
-
-const fraunces = Fraunces({
-  variable: '--font-serif',
-  subsets: ['latin'],
-})
 
 export const metadata: Metadata = {
   // Pinned to the constant, not env.NEXT_PUBLIC_APP_URL: that var carried
@@ -55,10 +45,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} theme-carsickyak h-full antialiased`}
+      className={`${fontVariables} theme-carsickyak h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col font-sans">
-        <link rel="preconnect" href="https://i.ytimg.com" />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <a
             href="#main-content"

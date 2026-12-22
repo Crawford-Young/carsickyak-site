@@ -29,7 +29,7 @@ export const copy = {
   live: {
     liveLabel: 'live — come hang',
     // provisional — not yak-voice gated; user reviews at QA
-    offlineLabel: 'offline',
+    offlineLabel: 'offline on Twitch',
     // provisional — not yak-voice gated; user reviews at QA
     watchCta: 'watch now on Twitch',
     // provisional — not yak-voice gated; user reviews at QA
@@ -129,7 +129,8 @@ export const copy = {
     // the times themselves live in `@/lib/stream-schedule` (one source, #70)
     // provisional — not yak-voice gated; user reviews at QA
     scheduleOccasionalPrefix: 'Occasional',
-    // shown instead of the schedule while it is paused; no reason, no return date
+    // shown while the schedule is paused: in its place on /contact, and above the
+    // ladder and cards on /yak2peak and home; no reason, no return date
     // provisional — not yak-voice gated; user reviews at QA
     schedulePaused: 'yak2peak and the folk streams are on pause.',
     socialsHeading: 'elsewhere',
@@ -138,17 +139,20 @@ export const copy = {
     line: "Wrong turn. This page doesn't exist.",
     // provisional — not yak-voice gated; user reviews at QA
     homeLabel: 'back to home',
+    // provisional — not yak-voice gated; user reviews at QA
+    pageTitle: 'page not found',
   },
   /**
    * Legal boilerplate — deliberately NOT yak-voice gated. Source of truth is
    * `docs/web/adsense-approval/content/privacy-policy.md`; this is a
-   * transcription of it, and the required strings (`third-party vendor`,
+   * transcription of it, with the advertising statements hedged to "may" while
+   * no ads run, and the required strings (`third-party vendor`,
    * `DoubleClick`, `Ads Settings`) are asserted by tests in every repo. A
    * future copy pass must not rewrite this into channel voice.
    */
   privacy: {
     pageTitle: 'Privacy Policy',
-    effectiveDate: 'Effective July 28, 2026',
+    effectiveDate: 'Effective December 22, 2026',
     covers: {
       heading: 'What this policy covers',
       body: 'This policy applies to carsickyak.crawfordyoung.dev, operated by Crawford Young. It explains what information the site collects, why, and what you can do about it.',
@@ -172,36 +176,36 @@ export const copy = {
     },
     advertising: {
       heading: 'Advertising',
-      intro: 'This site displays advertising served by Google.',
+      intro: 'This site may show ads served by Google.',
       vendorLead: 'Google is a',
       vendorEmphasis: 'third-party vendor',
-      vendorTail: 'and uses cookies to serve ads on this site.',
+      vendorTail: 'and may use cookies to serve ads on this site.',
       doubleclickLead: 'Google’s use of advertising cookies — including the',
       doubleclickEmphasis: 'DoubleClick',
       doubleclickTail:
-        'cookie — enables it and its partners to serve ads to you based on your visit to this site and other sites on the internet.',
+        'cookie — may enable it and its partners to serve ads to you based on your visit to this site and other sites on the internet.',
       optOutLead: 'You may opt out of personalized advertising by visiting',
       optOutLinkLabel: 'Ads Settings',
       aboutAdsLead:
         'If you prefer not to use Google’s opt-out, many third-party vendors’ cookies can be disabled at',
       aboutAdsLinkLabel: 'www.aboutads.info',
-      policiesLead: 'Third-party vendors’ use of cookies on this site is governed by',
+      policiesLead: 'Any use of cookies by third-party vendors on this site is governed by',
       policiesLinkLabel: 'Google’s advertising policies',
     },
     cookies: {
       heading: 'Cookies',
       intro: 'A cookie is a small file a site stores in your browser.',
       adLabel: 'Advertising cookies',
-      adBody: 'are set by Google as described above.',
+      adBody: 'may be set by Google as described above.',
       themeLabel: 'Preference storage.',
       themeBody:
         'Your light/dark theme choice is stored locally in your browser. It never leaves your device and is not a tracking cookie.',
       blocking:
-        'You can block or delete cookies through your browser settings. Blocking advertising cookies does not prevent you from using the site; you will simply see less relevant ads.',
+        'You can block or delete cookies through your browser settings. Blocking advertising cookies does not prevent you from using the site; any ads you see will simply be less relevant.',
     },
     gdpr: {
       heading: 'Your rights (GDPR)',
-      body: 'If you are in the European Economic Area or the United Kingdom, you have the right to access, correct, or erase personal data held about you, to object to or restrict its processing, and to data portability. Because this site holds no account or contact database, in practice this concerns server logs and advertising cookies.',
+      body: 'If you are in the European Economic Area or the United Kingdom, you have the right to access, correct, or erase personal data held about you, to object to or restrict its processing, and to data portability. Because this site holds no account or contact database, in practice this concerns server logs and any advertising cookies.',
       exerciseLead: 'To exercise any of these rights, email',
       exerciseTail: 'You also have the right to complain to your local data protection authority.',
     },
@@ -228,6 +232,6 @@ export const copy = {
     contact: 'How to reach CarsickYak: email and social links.',
     covers: 'Folk covers by CarsickYak, each linking to the full video on YouTube.',
     privacy:
-      'What carsickyak.crawfordyoung.dev collects, how advertising cookies are used, and how to opt out.',
+      'What carsickyak.crawfordyoung.dev collects, how advertising cookies may be used, and how to opt out.',
   },
 } as const
