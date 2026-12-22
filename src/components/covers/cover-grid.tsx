@@ -58,7 +58,10 @@ export function CoverGrid({ videos, loadFailed = false }: CoverGridProps): React
                   />
                 ) : null}
               </div>
-              <p className="line-clamp-2 p-4 text-base font-medium">{video.title}</p>
+              {/* Padding on the clamped element would show a slice of the third line. */}
+              <div className="p-4">
+                <p className="line-clamp-2 text-base font-medium">{video.title}</p>
+              </div>
             </a>
           </article>
         </li>

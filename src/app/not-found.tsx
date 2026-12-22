@@ -1,6 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { copy } from '@/lib/copy'
+
+export const metadata: Metadata = { title: copy.notFound.pageTitle }
 
 export default function NotFound(): React.JSX.Element {
   return (

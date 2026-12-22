@@ -138,6 +138,8 @@ export const copy = {
     line: "Wrong turn. This page doesn't exist.",
     // provisional — not yak-voice gated; user reviews at QA
     homeLabel: 'back to home',
+    // provisional — not yak-voice gated; user reviews at QA
+    pageTitle: 'page not found',
   },
   /**
    * Legal boilerplate — deliberately NOT yak-voice gated. Source of truth is

@@ -50,4 +50,10 @@ describe('Hero', () => {
 
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('keeps the dark photo overlay in forced colors, so the light wordmark stays readable', () => {
+    const { container } = render(<Hero />)
+
+    expect(container.querySelector('.bg-black\\/60')).toHaveClass('forced-color-adjust-none')
+  })
 })
