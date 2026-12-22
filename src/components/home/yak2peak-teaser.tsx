@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { copy } from '@/lib/copy'
 import type { RankEntry } from '@/lib/ranks'
+import { STREAM_SCHEDULE } from '@/lib/stream-schedule'
 
 const YAK2PEAK_HREF = '/yak2peak'
 const ARROW = '→'
@@ -38,6 +39,9 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
       <h2 className="font-serif text-2xl font-semibold tracking-tight">
         {copy.sections.yak2peakTeaser}
       </h2>
+      {STREAM_SCHEDULE.paused ? (
+        <p className="text-muted-foreground mt-2 text-base">{copy.contact.schedulePaused}</p>
+      ) : null}
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {doing ? (
           <Link
