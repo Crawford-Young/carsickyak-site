@@ -42,7 +42,7 @@ function ContactLink(): React.JSX.Element {
 export default function PrivacyPage(): React.JSX.Element {
   const { privacy } = copy
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
         {privacy.pageTitle}
       </h1>

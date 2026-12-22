@@ -58,13 +58,14 @@ describe('LiveBand', () => {
     expect(screen.queryByRole('link', { name: VIDEO.title })).not.toBeInTheDocument()
   })
 
-  it('when offline, offers the latest video as a fallback link', () => {
+  it('when offline, offers the concise latest-upload link without duplicating the full title', () => {
     render(<LiveBand status={{ live: false }} latestVideo={VIDEO} />)
 
-    const link = screen.getByRole('link', { name: VIDEO.title })
+    const link = screen.getByRole('link', { name: copy.live.latestDropLabel })
     expect(link).toHaveAttribute('href', VIDEO.url)
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.queryByText(VIDEO.title)).not.toBeInTheDocument()
   })
 
   it('when offline with no videos, shows the quiet state without any link', () => {

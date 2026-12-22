@@ -13,4 +13,12 @@
  * Marking this re-export as a client module evaluates that barrel in the client
  * graph, where `createContext` is legal.
  */
-export { Button, RouteErrorFallback, Separator } from '@crawfordyoung/ui'
+export {
+  Button,
+  RouteErrorFallback,
+  Separator,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@crawfordyoung/ui'

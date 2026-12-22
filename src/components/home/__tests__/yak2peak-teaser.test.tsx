@@ -80,6 +80,37 @@ describe('Yak2PeakTeaser', () => {
     expect(screen.queryByText('Valorant')).not.toBeInTheDocument()
   })
 
+  it('renders a doing spotlight card first when an active climb exists', () => {
+    const withDoing: readonly RankEntry[] = [
+      ...RANKS,
+      { game: 'Apex Legends', status: 'doing', currentRank: 'Gold', peakGoal: 'Diamond' },
+    ]
+
+    render(<Yak2PeakTeaser ranks={withDoing} />)
+
+    expect(screen.getByText(copy.yak2peakTeaser.doing)).toBeInTheDocument()
+    expect(screen.getByText('Apex Legends')).toBeInTheDocument()
+    expect(screen.getByText('Gold → Diamond')).toBeInTheDocument()
+    const links = screen.getAllByRole('link')
+    expect(links[0]).toHaveTextContent('Apex Legends')
+  })
+
+  it('uses the placeholder when a doing climb has no current rank yet', () => {
+    const doingUnranked: readonly RankEntry[] = [
+      { game: 'Marvel Rivals', status: 'doing', currentRank: null, peakGoal: 'Diamond' },
+    ]
+
+    render(<Yak2PeakTeaser ranks={doingUnranked} />)
+
+    expect(screen.getByText('— → Diamond')).toBeInTheDocument()
+  })
+
+  it('renders nothing when there are no doing, done, or queued entries', () => {
+    const { container } = render(<Yak2PeakTeaser ranks={[]} />)
+
+    expect(container).toBeEmptyDOMElement()
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Yak2PeakTeaser ranks={RANKS} />)
 

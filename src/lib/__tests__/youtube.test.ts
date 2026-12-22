@@ -72,7 +72,7 @@ afterEach(() => {
 })
 
 describe('getLatestVideos', () => {
-  it('maps snippet fields to VideoSummary, preferring high thumbnail and falling back to medium/empty', async () => {
+  it('maps snippet fields to VideoSummary, preferring 16:9 medium thumbnail and falling back to high/empty', async () => {
     stubYoutubeEnv()
     let requestedPlaylistId: string | null = null
     server.use(
@@ -90,9 +90,9 @@ describe('getLatestVideos', () => {
             }),
             snippetItem({
               videoId: 'vid-2',
-              title: 'No high thumb',
+              title: 'No medium thumb',
               publishedAt: '2026-07-02T00:00:00Z',
-              medium: 'https://img.example.com/medium-only.jpg',
+              high: 'https://img.example.com/high-only.jpg',
             }),
             snippetItem({
               videoId: 'vid-3',
@@ -111,14 +111,14 @@ describe('getLatestVideos', () => {
         videoId: 'vid-1',
         title: 'A cover of a song',
         publishedAt: '2026-07-01T00:00:00Z',
-        thumbnailUrl: 'https://img.example.com/high.jpg',
+        thumbnailUrl: 'https://img.example.com/medium.jpg',
         url: 'https://www.youtube.com/watch?v=vid-1',
       },
       {
         videoId: 'vid-2',
-        title: 'No high thumb',
+        title: 'No medium thumb',
         publishedAt: '2026-07-02T00:00:00Z',
-        thumbnailUrl: 'https://img.example.com/medium-only.jpg',
+        thumbnailUrl: 'https://img.example.com/high-only.jpg',
         url: 'https://www.youtube.com/watch?v=vid-2',
       },
       {

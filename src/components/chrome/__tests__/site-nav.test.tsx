@@ -13,6 +13,7 @@ vi.mock('next-themes', () => ({
 }))
 
 import { SiteNav } from '@/components/chrome/site-nav'
+import { copy } from '@/lib/copy'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -55,9 +56,10 @@ describe('SiteNav', () => {
     expect(screen.getByRole('link', { name: 'yak2peak' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('renders the brand lockup linking home and the theme toggle', () => {
+  it('renders the brand lockup linking home, labeled nav, and the theme toggle', () => {
     render(<SiteNav />)
 
+    expect(screen.getByRole('navigation', { name: copy.nav.primaryLabel })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /carsickyak/i })).toHaveAttribute('href', '/')
     expect(screen.getByRole('button', { name: /theme/i })).toBeInTheDocument()
   })

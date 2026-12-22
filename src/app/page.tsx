@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({ route: '/', description: copy.m
 export default async function HomePage(): Promise<React.JSX.Element> {
   const [status, videos] = await Promise.all([getLiveStatus(), getLatestVideos()])
   return (
-    <main className="flex flex-col pb-12">
+    <main id="main-content" className="flex flex-col pb-12">
       <Hero />
       <LiveBand status={status} latestVideo={videos[0]} />
       <ContentStrip videos={videos} />

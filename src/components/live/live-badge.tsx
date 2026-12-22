@@ -33,11 +33,14 @@ export function LiveBadge({ initialStatus }: LiveBadgeProps): React.JSX.Element 
   return (
     <a
       href={TWITCH_CHANNEL_URL}
-      className="text-ember inline-flex items-center gap-2 font-medium"
+      className="text-accent-text focus-visible:ring-ring inline-flex items-center gap-2 rounded font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:min-h-11"
       rel="noopener noreferrer"
       target="_blank"
     >
-      <span aria-hidden className="bg-ember size-2 animate-pulse rounded-full" />
+      <span
+        aria-hidden
+        className="bg-ember size-2 animate-pulse rounded-full motion-reduce:animate-none"
+      />
       {copy.live.liveLabel}
     </a>
   )

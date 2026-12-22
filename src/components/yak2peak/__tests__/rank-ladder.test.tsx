@@ -19,7 +19,7 @@ const FULL: readonly RankEntry[] = [
 ]
 
 describe('RankLadder', () => {
-  it('renders one row per game grouped into done, doing, then queued order', () => {
+  it('renders one row per game grouped into doing, done, then queued order', () => {
     render(<RankLadder ranks={FULL} />)
 
     for (const entry of FULL) {
@@ -28,8 +28,8 @@ describe('RankLadder', () => {
 
     const headings = screen.getAllByRole('heading').map((heading) => heading.textContent)
     expect(headings).toEqual([
-      copy.yak2peakLadder.doneHeading,
       copy.yak2peakLadder.doingHeading,
+      copy.yak2peakLadder.doneHeading,
       copy.yak2peakLadder.queuedHeading,
     ])
   })
@@ -79,6 +79,13 @@ describe('RankLadder', () => {
     expect(
       screen.getByRole('heading', { name: copy.yak2peakLadder.queuedHeading }),
     ).toBeInTheDocument()
+  })
+
+  it('renders the empty fallback when no ranks exist', () => {
+    render(<RankLadder ranks={[]} />)
+
+    expect(screen.getByText(copy.yak2peakLadder.empty)).toBeInTheDocument()
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
   })
 
   it('has no accessibility violations', async () => {

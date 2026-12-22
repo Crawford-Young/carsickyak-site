@@ -10,7 +10,7 @@ const LOCKUP_HEIGHT_PX = 72
 export function Hero(): React.JSX.Element {
   return (
     <section className="flex flex-col">
-      <div className="relative flex min-h-[68vh] flex-col items-center justify-center gap-8 overflow-hidden px-6 py-24 text-center">
+      <div className="relative flex min-h-[44vh] flex-col items-center justify-center gap-6 overflow-hidden px-6 py-14 text-center">
         <Image
           src={HERO_PHOTO}
           alt=""
@@ -21,10 +21,10 @@ export function Hero(): React.JSX.Element {
           className="object-cover object-center"
         />
         <div aria-hidden className="absolute inset-0 bg-black/60" />
-        <div className="relative flex flex-col items-center gap-6">
+        <div className="relative flex flex-col items-center gap-5">
           <Image
             src={HERO_LOCKUP}
-            alt="CarsickYak"
+            alt={copy.nav.brand}
             width={LOCKUP_WIDTH_PX}
             height={LOCKUP_HEIGHT_PX}
             priority
@@ -35,7 +35,7 @@ export function Hero(): React.JSX.Element {
           </h1>
         </div>
       </div>
-      <p className="text-muted-foreground mx-auto max-w-2xl px-6 py-10 text-center text-lg">
+      <p className="text-muted-foreground mx-auto max-w-2xl px-6 py-6 text-center text-lg">
         {copy.hero.subline}
       </p>
     </section>
