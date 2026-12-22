@@ -29,6 +29,9 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Experimental Go route handlers (route.go). Builds need Go on PATH; the
+  // version comes from go.mod. Pilot route: src/app/api/go-health/route.go.
+  experimental: { goRoutes: true },
   turbopack: {
     root: import.meta.dirname,
   },
