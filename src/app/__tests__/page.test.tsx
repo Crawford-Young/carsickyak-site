@@ -73,6 +73,11 @@ describe('HomePage', () => {
     })
   })
 
+  it('publishes no stream schedule in the page description', () => {
+    expect(metadata.description).toBeTruthy()
+    expect(metadata.description).not.toMatch(/schedule|\d\s?[AP]M\b/i)
+  })
+
   it('renders no stream schedule on the home page', async () => {
     getLiveStatusMock.mockResolvedValue({ live: false })
     getLatestVideosMock.mockResolvedValue([])

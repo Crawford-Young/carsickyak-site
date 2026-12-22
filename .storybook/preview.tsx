@@ -4,7 +4,7 @@ import '../src/app/globals.css'
 
 /**
  * Wraps every story in the carsickyak theme scope and toggles the `.dark` class
- * from the toolbar Theme control (light-first, matching the site default).
+ * from the toolbar Theme control (light-first).
  */
 const withTheme: Decorator = (Story, context) => {
   const theme = context.globals.theme === 'dark' ? 'dark' : ''
@@ -33,7 +33,6 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Global theme for components',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
@@ -44,6 +43,9 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+  },
+  initialGlobals: {
+    theme: 'light',
   },
   decorators: [withTheme],
 }
