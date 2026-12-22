@@ -50,9 +50,10 @@ async function fetchPlaylist(playlistId: string, maxResults: number): Promise<Vi
     part: 'snippet',
     playlistId,
     maxResults: String(maxResults),
-    key: env.YOUTUBE_API_KEY,
   })
   const res = await fetch(`${PLAYLIST_ITEMS_URL}?${params}`, {
+    // A header, not the documented `key` param: Next stores the url in its data cache.
+    headers: { 'x-goog-api-key': env.YOUTUBE_API_KEY },
     next: { revalidate: FEED_REVALIDATE_SECONDS },
   })
   if (!res.ok) throw new Error(`youtube playlistItems failed: ${res.status}`)

@@ -3,6 +3,7 @@ import Image from 'next/image'
 
 import { copy } from '@/lib/copy'
 import { pageMetadata } from '@/lib/page-metadata'
+import { hashedPhoto } from '@/lib/photos'
 
 export const metadata: Metadata = pageMetadata({
   route: '/about',
@@ -56,7 +57,7 @@ export default function AboutPage(): React.JSX.Element {
         {copy.about.photos.map((photo) => (
           <div key={photo.src} className="relative aspect-[4/5] overflow-hidden rounded-lg">
             <Image
-              src={photo.src}
+              src={hashedPhoto(photo.src)}
               alt={photo.alt}
               fill
               sizes="(min-width: 640px) 33vw, 100vw"

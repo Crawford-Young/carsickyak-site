@@ -20,9 +20,13 @@ export function routeUrl(route: string): string {
   return route === '/' ? SITE_URL : `${SITE_URL}${route}`
 }
 
-export function buildSitemap(lastModified: Date): MetadataRoute.Sitemap {
-  return siteRoutes().map((route) => ({
-    url: routeUrl(route),
-    lastModified,
-  }))
+// Only routes with a true content date get a `lastmod`; a build time says
+// nothing to a crawler. Matches `copy.privacy.effectiveDate` (unit-tested).
+const CONTENT_DATES: Readonly<Record<string, string>> = { '/privacy': '2026-12-22' }
+
+export function buildSitemap(): MetadataRoute.Sitemap {
+  return siteRoutes().map((route) => {
+    const lastModified = CONTENT_DATES[route]
+    return { url: routeUrl(route), ...(lastModified === undefined ? {} : { lastModified }) }
+  })
 }

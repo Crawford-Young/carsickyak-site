@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import { copy } from '@/lib/copy'
+import { hashedPhoto } from '@/lib/photos'
 
 const HERO_PHOTO = '/photos/cy-photo-ridgeline-sunrise.jpeg'
 const HERO_LOCKUP = '/brand/cy-lockup-horizontal-light.svg'
@@ -12,7 +13,7 @@ export function Hero(): React.JSX.Element {
     <section className="flex flex-col">
       <div className="relative flex min-h-[44vh] flex-col items-center justify-center gap-6 overflow-hidden px-6 py-14 text-center">
         <Image
-          src={HERO_PHOTO}
+          src={hashedPhoto(HERO_PHOTO)}
           alt=""
           fill
           priority
