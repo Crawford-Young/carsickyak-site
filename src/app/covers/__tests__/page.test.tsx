@@ -66,7 +66,7 @@ describe('CoversPage', () => {
   })
 
   it('renders the series section with its heading and every paragraph', async () => {
-    getCoverVideosMock.mockResolvedValue([VIDEO])
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [VIDEO] })
 
     render(await CoversPage())
 
@@ -91,7 +91,7 @@ describe('CoversPage', () => {
   })
 
   it('renders the series section even when the feed is empty', async () => {
-    getCoverVideosMock.mockResolvedValue([])
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [] })
 
     render(await CoversPage())
 
