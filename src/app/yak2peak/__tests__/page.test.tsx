@@ -31,7 +31,7 @@ describe('Yak2PeakPage', () => {
 
     const notice = screen.getByText('yak2peak and the folk streams are on pause.')
     expect(
-      notice.compareDocumentPosition(screen.getByText('Rocket League')) &
+      notice.compareDocumentPosition(screen.getByText('Rocket League', { selector: 'span' })) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
   })
