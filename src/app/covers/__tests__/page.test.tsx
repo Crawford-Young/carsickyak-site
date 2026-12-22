@@ -40,6 +40,16 @@ describe('CoversPage', () => {
     expect(screen.getByText(copy.covers.intro)).toBeInTheDocument()
   })
 
+  it('opens the connection to the thumbnail host early', async () => {
+    getCoverVideosMock.mockResolvedValue({ ok: true, videos: [VIDEO] })
+
+    render(await CoversPage())
+
+    expect(
+      document.querySelector('link[rel="preconnect"][href="https://i.ytimg.com"]'),
+    ).toBeInTheDocument()
+  })
+
   it.each([
     ['populated', [VIDEO]],
     ['empty', []],

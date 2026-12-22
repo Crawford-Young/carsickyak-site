@@ -54,6 +54,17 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { name: copy.sections.yak2peakTeaser })).toBeInTheDocument()
   })
 
+  it('opens the connection to the thumbnail host early', async () => {
+    getLiveStatusMock.mockResolvedValue({ live: false })
+    getLatestVideosMock.mockResolvedValue([VIDEO])
+
+    render(await HomePage())
+
+    expect(
+      document.querySelector('link[rel="preconnect"][href="https://i.ytimg.com"]'),
+    ).toBeInTheDocument()
+  })
+
   it('fetches live status and the latest videos', async () => {
     getLiveStatusMock.mockResolvedValue({ live: true })
     getLatestVideosMock.mockResolvedValue([VIDEO])

@@ -69,6 +69,19 @@ for (const route of STATIC_ROUTES) {
   })
 }
 
+// The privacy page says only home and covers contact Google, and a preconnect
+// alone shows Google the visitor's IP.
+const THUMBNAIL_ROUTES: readonly string[] = ['/', '/covers']
+for (const route of STATIC_ROUTES) {
+  const connects = THUMBNAIL_ROUTES.includes(route)
+  test(`${route} ${connects ? 'names' : 'never names'} the YouTube image host in its HTML`, async ({
+    request,
+  }) => {
+    const html = await (await request.get(route)).text()
+    expect(html.includes('https://i.ytimg.com')).toBe(connects)
+  })
+}
+
 // Next merges metadata shallowly, so before each page restated its own
 // openGraph every route inherited the layout's og:url and advertised the home
 // page. Expected urls follow buildSitemap: the root is the bare origin.

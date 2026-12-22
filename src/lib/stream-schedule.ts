@@ -2,7 +2,8 @@
  * The Twitch stream schedule: one typed source for every page that shows it
  * (#70). Times transcribed from the Twitch Schedule panel
  * (`docs/web/carsickyak/copy/panels.md`). `paused` hides the schedule
- * wherever it renders; it is true while yak2peak and the folk streams are on
+ * on /contact and shows the paused sentence there, on /yak2peak and on home;
+ * it is true while yak2peak and the folk streams are on
  * pause (owner ruling, 2026-12). Pure module, safe for client and server.
  */
 import { copy } from '@/lib/copy'

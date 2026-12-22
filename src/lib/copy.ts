@@ -143,7 +143,8 @@ export const copy = {
   /**
    * Legal boilerplate — deliberately NOT yak-voice gated. Source of truth is
    * `docs/web/adsense-approval/content/privacy-policy.md`; this is a
-   * transcription of it, and the required strings (`third-party vendor`,
+   * transcription of it, with the advertising statements hedged to "may" while
+   * no ads run, and the required strings (`third-party vendor`,
    * `DoubleClick`, `Ads Settings`) are asserted by tests in every repo. A
    * future copy pass must not rewrite this into channel voice.
    */
