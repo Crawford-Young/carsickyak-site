@@ -7,7 +7,6 @@ import { useSyncExternalStore } from 'react'
 
 import { ThemeToggle } from '@/components/chrome/theme-toggle'
 import { copy } from '@/lib/copy'
-import { TooltipProvider } from '@/lib/ui'
 
 const MARK_SIZE_PX = 28
 /** Tailwind's `max-sm`, where the links wrap onto a row below the toggle. */
@@ -69,45 +68,41 @@ export function SiteNav(): React.JSX.Element {
   )
 
   return (
-    <TooltipProvider>
-      <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md">
-        <nav
-          aria-label={copy.nav.primaryLabel}
-          className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2"
+    <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md">
+      <nav
+        aria-label={copy.nav.primaryLabel}
+        className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2"
+      >
+        <Link
+          href="/"
+          className="focus-visible:ring-ring flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
         >
-          <Link
-            href="/"
-            className="focus-visible:ring-ring flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
-          >
-            <Image
-              src="/brand/cy-mark-mono-dark.svg"
-              alt=""
-              width={MARK_SIZE_PX}
-              height={MARK_SIZE_PX}
-              className="dark:hidden forced-colors:hidden"
-            />
-            <Image
-              src="/brand/cy-mark-mono-light.svg"
-              alt=""
-              width={MARK_SIZE_PX}
-              height={MARK_SIZE_PX}
-              className="hidden dark:block forced-colors:hidden!"
-            />
-            {/* The mark's fill is fixed; in forced colors it takes the palette's text color. */}
-            <span
-              aria-hidden="true"
-              className="hidden size-7 flex-none bg-[CanvasText] forced-color-adjust-none [mask:url(/brand/cy-mark-mono-dark.svg)_center/contain_no-repeat] forced-colors:block"
-            />
-            <span className="font-serif text-lg font-semibold tracking-tight">
-              {copy.nav.brand}
-            </span>
-          </Link>
+          <Image
+            src="/brand/cy-mark-mono-dark.svg"
+            alt=""
+            width={MARK_SIZE_PX}
+            height={MARK_SIZE_PX}
+            className="dark:hidden forced-colors:hidden"
+          />
+          <Image
+            src="/brand/cy-mark-mono-light.svg"
+            alt=""
+            width={MARK_SIZE_PX}
+            height={MARK_SIZE_PX}
+            className="hidden dark:block forced-colors:hidden!"
+          />
+          {/* The mark's fill is fixed; in forced colors it takes the palette's text color. */}
+          <span
+            aria-hidden="true"
+            className="hidden size-7 flex-none bg-[CanvasText] forced-color-adjust-none [mask:url(/brand/cy-mark-mono-dark.svg)_center/contain_no-repeat] forced-colors:block"
+          />
+          <span className="font-serif text-lg font-semibold tracking-tight">{copy.nav.brand}</span>
+        </Link>
 
-          <div className="flex items-center gap-1 max-sm:contents sm:gap-2">
-            {isPhone ? [toggle, links] : [links, toggle]}
-          </div>
-        </nav>
-      </header>
-    </TooltipProvider>
+        <div className="flex items-center gap-1 max-sm:contents sm:gap-2">
+          {isPhone ? [toggle, links] : [links, toggle]}
+        </div>
+      </nav>
+    </header>
   )
 }

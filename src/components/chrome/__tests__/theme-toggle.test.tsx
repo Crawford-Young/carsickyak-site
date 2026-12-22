@@ -13,7 +13,7 @@ vi.mock('next-themes', () => ({
 }))
 
 import { ThemeToggle } from '@/components/chrome/theme-toggle'
-import { TooltipProvider } from '@/lib/ui'
+import { copy } from '@/lib/copy'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -24,12 +24,8 @@ describe('ThemeToggle', () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'light', setTheme: setThemeMock })
     const user = userEvent.setup()
 
-    render(
-      <TooltipProvider>
-        <ThemeToggle />
-      </TooltipProvider>,
-    )
-    await user.click(screen.getByRole('button', { name: /theme/i }))
+    render(<ThemeToggle />)
+    await user.click(screen.getByRole('button', { name: copy.themeToggle.label }))
 
     expect(setThemeMock).toHaveBeenCalledWith('dark')
   })
@@ -38,24 +34,27 @@ describe('ThemeToggle', () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'dark', setTheme: setThemeMock })
     const user = userEvent.setup()
 
-    render(
-      <TooltipProvider>
-        <ThemeToggle />
-      </TooltipProvider>,
-    )
-    await user.click(screen.getByRole('button', { name: /theme/i }))
+    render(<ThemeToggle />)
+    await user.click(screen.getByRole('button', { name: copy.themeToggle.label }))
 
     expect(setThemeMock).toHaveBeenCalledWith('light')
+  })
+
+  it('keeps the site label as its name and its tooltip', async () => {
+    useThemeMock.mockReturnValue({ resolvedTheme: 'dark', setTheme: setThemeMock })
+    const user = userEvent.setup()
+
+    render(<ThemeToggle />)
+    expect(screen.getByRole('button', { name: copy.themeToggle.label })).toBeInTheDocument()
+
+    await user.tab()
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(copy.themeToggle.label)
   })
 
   it('has no accessibility violations', async () => {
     useThemeMock.mockReturnValue({ resolvedTheme: 'light', setTheme: setThemeMock })
 
-    const { container } = render(
-      <TooltipProvider>
-        <ThemeToggle />
-      </TooltipProvider>,
-    )
+    const { container } = render(<ThemeToggle />)
 
     expect(await axe(container)).toHaveNoViolations()
   })
