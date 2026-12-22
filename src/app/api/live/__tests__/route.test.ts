@@ -31,4 +31,12 @@ describe('GET /api/live', () => {
 
     await expect(response.json()).resolves.toEqual(status)
   })
+
+  it('is never stored by the browser or a CDN', async () => {
+    vi.mocked(getLiveStatus).mockResolvedValue({ live: false })
+
+    const response = await GET()
+
+    expect(response.headers.get('cache-control')).toBe('no-store')
+  })
 })

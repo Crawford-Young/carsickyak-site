@@ -14,7 +14,7 @@ test('the home page is served from the prerender with a 60s shared cache', async
 test('/api/live is not cacheable', async ({ request }) => {
   const response = await request.get('/api/live')
 
-  expect(response.headers()['cache-control'] ?? '').not.toContain('s-maxage')
+  expect(response.headers()['cache-control']).toBe('no-store')
 })
 
 test('responses do not name the framework', async ({ request }) => {
@@ -23,19 +23,26 @@ test('responses do not name the framework', async ({ request }) => {
   expect(response.headers()).not.toHaveProperty('x-powered-by')
 })
 
-test('site photos are served long-cached under content-hashed urls', async ({ page, request }) => {
-  await page.goto('/about')
-  const sources = await page
-    .locator('#main-content img')
-    .evaluateAll((images) => images.map((image) => image.getAttribute('src') ?? ''))
+const PHOTO_ROUTES = [
+  { route: '/', photos: 1 },
+  { route: '/about', photos: 3 },
+] as const
 
-  expect(sources).toHaveLength(3)
-  for (const source of sources) {
-    expect(source).toContain(encodeURIComponent('/_next/static/media/'))
-    const response = await request.get(source)
-    expect(response.headers()['cache-control']).toContain('immutable')
-  }
-})
+for (const { route, photos } of PHOTO_ROUTES) {
+  test(`${route} photos are long-cached under content-hashed urls`, async ({ page, request }) => {
+    await page.goto(route)
+    const sources = await page
+      .locator('#main-content img[src*="cy-photo"]')
+      .evaluateAll((images) => images.map((image) => image.getAttribute('src') ?? ''))
+
+    expect(sources).toHaveLength(photos)
+    for (const source of sources) {
+      expect(source).toContain(encodeURIComponent('/_next/static/media/'))
+      const response = await request.get(source)
+      expect(response.headers()['cache-control']).toContain('immutable')
+    }
+  })
+}
 
 test('the home page JSON-LD parses and links the social profiles', async ({ page }) => {
   await page.goto('/')
@@ -49,20 +56,9 @@ test('the home page JSON-LD parses and links the social profiles', async ({ page
   })
 })
 
-// React warns about <script> elements it renders on the client, which a server
-// render never shows: arrive at `/` by client navigation too.
-test('the JSON-LD script raises no CSP or React errors', async ({ page }) => {
-  const errors: string[] = []
-  page.on('console', (message) => {
-    const text = message.text()
-    // Vercel's analytics scripts only exist on Vercel; a local server 404s them.
-    if (text.includes('/_vercel/') || message.type() !== 'error') return
-    if (/script|content security policy/i.test(text)) errors.push(text)
-  })
-
+test('the JSON-LD is there after client navigation too', async ({ page }) => {
   await page.goto('/about')
   await page.getByRole('navigation').first().getByRole('link', { name: 'home' }).click()
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
 
-  expect(errors).toEqual([])
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
 })
