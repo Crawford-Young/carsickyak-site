@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from '@storybook/nextjs-vite'
 
+import { fontVariables } from '../src/app/fonts'
 import '../src/app/globals.css'
 
 /**
@@ -10,7 +11,7 @@ const withTheme: Decorator = (Story, context) => {
   const theme = context.globals.theme === 'dark' ? 'dark' : ''
   return (
     <div
-      className={`theme-carsickyak ${theme} bg-background text-foreground`}
+      className={`${fontVariables} theme-carsickyak ${theme} bg-background text-foreground font-sans`}
       style={{ minHeight: '100vh', padding: '2rem' }}
     >
       <Story />

@@ -26,6 +26,9 @@ vi.mock('@/lib/ui', () => ({
   ),
 }))
 
+// next/font only exists under the Next compiler.
+vi.mock('@/app/fonts', () => ({ fontVariables: 'inter-variable fraunces-variable' }))
+
 import GlobalError from '@/app/global-error'
 
 describe('global error boundary', () => {
@@ -39,6 +42,13 @@ describe('global error boundary', () => {
     render(<GlobalError error={new Error('root kaboom')} reset={vi.fn()} />)
 
     expect(screen.getByTestId('home-href')).toHaveAttribute('href', '/')
+  })
+
+  // It replaces the root layout, so the layout's font variables are gone too.
+  it('declares the brand font variables on its own html element', () => {
+    render(<GlobalError error={new Error('root kaboom')} reset={vi.fn()} />)
+
+    expect(document.documentElement).toHaveClass('inter-variable', 'fraunces-variable')
   })
 
   it('wires reset so retry re-attempts the render', async () => {
