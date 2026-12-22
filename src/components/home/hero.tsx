@@ -30,7 +30,7 @@ export function Hero(): React.JSX.Element {
             priority
             className="w-56 max-w-[70vw] sm:w-72"
           />
-          <h1 className="max-w-2xl font-serif text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+          <h1 className="max-w-2xl font-serif text-4xl font-semibold tracking-tight text-balance text-white sm:text-6xl">
             {copy.hero.headline}
           </h1>
         </div>
