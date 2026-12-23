@@ -33,6 +33,7 @@ const config: Config = {
         destructive: {
           DEFAULT: 'rgb(var(--destructive) / <alpha-value>)',
           foreground: 'rgb(var(--destructive-foreground) / <alpha-value>)',
+          hover: 'rgb(var(--destructive-hover) / <alpha-value>)',
           text: 'rgb(var(--destructive-text) / <alpha-value>)',
         },
         success: {
@@ -48,6 +49,7 @@ const config: Config = {
         info: {
           DEFAULT: 'rgb(var(--info) / <alpha-value>)',
           foreground: 'rgb(var(--info-foreground) / <alpha-value>)',
+          text: 'rgb(var(--info-text) / <alpha-value>)',
         },
         'item-hover': 'rgb(var(--item-hover) / <alpha-value>)',
         card: {

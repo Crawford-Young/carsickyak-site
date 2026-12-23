@@ -5,6 +5,12 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a pull request cancels the run it replaces. Runs on main each
+# get their own group, so none of them is cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
