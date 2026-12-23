@@ -42,6 +42,33 @@ describe('AboutPage', () => {
     expect(screen.getByText(copy.about.folk.body)).toBeInTheDocument()
   })
 
+  it('renders the about essay — every section heading and paragraph from the gated copy', () => {
+    render(<AboutPage />)
+
+    expect(copy.about.essay.length).toBeGreaterThan(0)
+    for (const section of copy.about.essay) {
+      expect(screen.getByRole('heading', { level: 2, name: section.heading })).toBeInTheDocument()
+      for (const paragraph of section.paragraphs) {
+        expect(screen.getByText(paragraph)).toBeInTheDocument()
+      }
+    }
+  })
+
+  it('says yak2peak and the folk streams are paused, and hand-writes no stream schedule', () => {
+    const essay = copy.about.essay.flatMap((section) => section.paragraphs).join(' ')
+
+    expect(essay).toMatch(/\bpaused\b/)
+    expect(essay).not.toMatch(/\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/)
+    expect(essay).not.toMatch(/\bPM EST\b/)
+    expect(essay).not.toMatch(/running right now/)
+  })
+
+  it('states the Camp Rockmont record as camper, cabin staff and director years', () => {
+    const essay = copy.about.essay.flatMap((section) => section.paragraphs).join(' ')
+
+    expect(essay).toContain('eight years as a camper, one as cabin staff, one as a director')
+  })
+
   it('renders the photo band with meaningful, specific alt text', () => {
     render(<AboutPage />)
 
