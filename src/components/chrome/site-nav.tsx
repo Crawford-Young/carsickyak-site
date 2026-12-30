@@ -67,10 +67,11 @@ export function SiteNav(): React.JSX.Element {
     </ul>
   )
 
-  // Very large text wraps the links onto more rows. Pinned, those would cover
-  // too much of a phone's screen, so there the header scrolls away.
+  // Large text makes the phone header taller. Pinned, it would cover too much of the
+  // screen, so there it scrolls away. These rem follow the reader's text size: at 150%,
+  // 19rem is 456px, a phone held upright, and 16rem is 384px, a phone on its side.
   return (
-    <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md max-sm:[@media(height<34rem)]:static">
+    <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md max-sm:[@media(height<16rem)]:static [@media(width<19rem)]:static">
       <nav
         aria-label={copy.nav.primaryLabel}
         className="px-page mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2"
