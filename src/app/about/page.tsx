@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 import { copy } from '@/lib/copy'
 import { pageMetadata } from '@/lib/page-metadata'
-import { hashedPhoto } from '@/lib/photos'
+import { hashedPhoto, photoGridSizes } from '@/lib/photos'
 
 export const metadata: Metadata = pageMetadata({
   route: '/about',
@@ -60,7 +60,7 @@ export default function AboutPage(): React.JSX.Element {
               src={hashedPhoto(photo.src)}
               alt={photo.alt}
               fill
-              sizes="(min-width: 640px) 33vw, 100vw"
+              sizes={photoGridSizes(photo.src)}
               className="object-cover"
             />
           </div>

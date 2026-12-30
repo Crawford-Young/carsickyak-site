@@ -89,7 +89,7 @@ describe('PrivacyPage', () => {
     expect(metadata.openGraph).toMatchObject({
       url: 'https://carsickyak.crawfordyoung.dev/privacy',
       siteName: 'CarsickYak',
-      images: ['/og.png'],
+      images: [expect.objectContaining({ url: '/og.png' })],
     })
   })
 })

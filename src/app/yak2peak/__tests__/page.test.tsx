@@ -77,7 +77,7 @@ describe('Yak2PeakPage', () => {
     expect(metadata.openGraph).toMatchObject({
       url: 'https://carsickyak.crawfordyoung.dev/yak2peak',
       siteName: 'CarsickYak',
-      images: ['/og.png'],
+      images: [expect.objectContaining({ url: '/og.png' })],
     })
   })
 })

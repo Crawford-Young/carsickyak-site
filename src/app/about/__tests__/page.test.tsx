@@ -65,7 +65,7 @@ describe('AboutPage', () => {
     expect(metadata.openGraph).toMatchObject({
       url: 'https://carsickyak.crawfordyoung.dev/about',
       siteName: 'CarsickYak',
-      images: ['/og.png'],
+      images: [expect.objectContaining({ url: '/og.png' })],
     })
   })
 

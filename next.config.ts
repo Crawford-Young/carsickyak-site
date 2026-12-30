@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
     // to follow whatever upgrade reminder the CLI prints.
     agentUpgrade: false,
   },
+  images: {
+    // AVIF first: the photos come out much smaller than as WebP.
+    formats: ['image/avif', 'image/webp'],
+  },
   async headers() {
     return [
       {

@@ -16,7 +16,7 @@ export default function NotFound(): React.JSX.Element {
       </h1>
       <Link
         href="/"
-        className="text-muted-foreground hover:text-foreground text-sm font-medium underline-offset-4 transition-colors hover:underline"
+        className="text-muted-foreground hover:text-foreground -my-0.5 inline-flex min-h-6 items-center text-sm font-medium underline-offset-4 transition-colors hover:underline pointer-coarse:-my-3 pointer-coarse:min-h-11"
       >
         {copy.notFound.homeLabel}
       </Link>
