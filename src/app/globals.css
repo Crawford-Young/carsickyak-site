@@ -18,11 +18,6 @@
 
 /* Page titles are serif, including the ui error page's, which sets no family. */
 @layer base {
-  /* "Skip to content" and keyboard focus stop below the pinned header, not under it. */
-  html {
-    scroll-padding-top: 7rem;
-  }
-
   /* An address longer than its line wraps instead of running off the screen. */
   body {
     overflow-wrap: break-word;

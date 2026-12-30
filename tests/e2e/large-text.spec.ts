@@ -101,15 +101,3 @@ test.describe('the header on a phone', () => {
     })
   }
 })
-
-test('"Skip to content" leaves the page title below the header on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 664 })
-  await page.goto('/contact')
-  await page.getByRole('link', { name: 'Skip to content' }).focus()
-  await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/#/)
-
-  const header = (await page.locator('header').boundingBox())!
-  const title = (await page.getByRole('heading', { level: 1 }).boundingBox())!
-  expect(title.y).toBeGreaterThanOrEqual(header.y + header.height)
-})
