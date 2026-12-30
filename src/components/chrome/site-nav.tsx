@@ -44,7 +44,7 @@ export function SiteNav(): React.JSX.Element {
   const links = (
     <ul
       key="links"
-      className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-[calc(100%+0.5rem)] max-sm:justify-between sm:gap-2"
+      className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-[calc(100%+0.5rem)] max-sm:flex-wrap max-sm:justify-between sm:gap-2"
     >
       {copy.nav.links.map((link) => {
         const active = isActive(pathname, link.href)
@@ -55,8 +55,8 @@ export function SiteNav(): React.JSX.Element {
               aria-current={active ? 'page' : undefined}
               className={
                 active
-                  ? 'text-foreground focus-visible:ring-ring rounded-md px-3 py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-2'
-                  : 'text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-2'
+                  ? 'text-foreground focus-visible:ring-ring rounded-md px-3 py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center max-sm:px-2'
+                  : 'text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center max-sm:px-2'
               }
             >
               {link.label}
@@ -67,15 +67,17 @@ export function SiteNav(): React.JSX.Element {
     </ul>
   )
 
+  // Very large text wraps the links onto more rows. Pinned, those would cover
+  // too much of a phone's screen, so there the header scrolls away.
   return (
-    <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md">
+    <header className="bg-background/70 border-border/60 sticky top-0 z-40 border-b backdrop-blur-md max-sm:[@media(height<34rem)]:static">
       <nav
         aria-label={copy.nav.primaryLabel}
-        className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2"
+        className="px-page mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-2"
       >
         <Link
           href="/"
-          className="focus-visible:ring-ring flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
+          className="focus-visible:ring-ring flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none max-sm:inline-flex max-sm:min-h-[44px] max-sm:items-center"
         >
           <Image
             src="/brand/cy-mark-mono-dark.svg"

@@ -28,7 +28,7 @@ const H2_CLASS = 'font-serif text-2xl font-semibold tracking-tight'
 export default function ContactPage(): React.JSX.Element {
   const { contact } = copy
   return (
-    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main id="main-content" className="px-page mx-auto w-full max-w-3xl py-16">
       <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
         {contact.pageTitle}
       </h1>

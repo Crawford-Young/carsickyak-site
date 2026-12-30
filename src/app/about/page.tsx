@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage(): React.JSX.Element {
   return (
-    <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main id="main-content" className="px-page mx-auto w-full max-w-3xl py-16">
       <section className="flex flex-col items-center text-center">
         <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
           {copy.about.bio.name}

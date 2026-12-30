@@ -15,7 +15,7 @@ export function ThemeToggle(): React.JSX.Element {
       onThemeChange={setTheme}
       aria-label={copy.themeToggle.label}
       tooltip={copy.themeToggle.label}
-      className="max-sm:min-h-11 max-sm:min-w-11"
+      className="max-sm:min-h-[44px] max-sm:min-w-[44px]"
     />
   )
 }

@@ -25,7 +25,7 @@ const FOOTER_TEXT_LINK_CLASS = cn(
 export function SiteFooter(): React.JSX.Element {
   return (
     <footer className="border-border/60 mt-24 border-t">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 py-14 text-center">
+      <div className="px-page mx-auto flex max-w-5xl flex-col items-center gap-8 py-14 text-center">
         <nav aria-label={copy.sections.socials} className="flex flex-col items-center gap-3">
           <h2 className="text-muted-foreground text-xs font-medium tracking-[0.2em] uppercase">
             {copy.sections.socials}

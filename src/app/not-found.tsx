@@ -9,7 +9,7 @@ export default function NotFound(): React.JSX.Element {
   return (
     <main
       id="main-content"
-      className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-6 py-24 text-center"
+      className="px-page mx-auto flex w-full max-w-3xl flex-col items-center gap-6 py-24 text-center"
     >
       <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
         {copy.notFound.line}

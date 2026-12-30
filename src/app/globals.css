@@ -6,8 +6,23 @@
 @config '../../tailwind.config.ts';
 @source '../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}';
 
+/* These follow the reader's text size, but stop growing where a heading's longest word would no
+   longer fit a phone. At the default text size the rem value always wins. */
+@theme {
+  --text-2xl: min(1.5rem, 10vw);
+  --text-3xl: min(1.875rem, 12vw);
+  --text-4xl: min(2.25rem, 14vw);
+  /* `px-page`, `p-page`: the side margin of every page and the padding of the peak cards. */
+  --spacing-page: min(1.5rem, 7.5vw);
+}
+
 /* Page titles are serif, including the ui error page's, which sets no family. */
 @layer base {
+  /* An address longer than its line wraps instead of running off the screen. */
+  body {
+    overflow-wrap: break-word;
+  }
+
   h1 {
     font-family: var(--font-serif);
   }

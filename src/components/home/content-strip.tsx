@@ -15,7 +15,7 @@ export function ContentStrip({ videos }: ContentStripProps): React.JSX.Element |
   }
   const cards = videos.slice(0, MAX_CARDS)
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-12">
+    <section className="px-page mx-auto w-full max-w-5xl py-12">
       <h2 className="font-serif text-2xl font-semibold tracking-tight">
         {copy.sections.latestVideos}
       </h2>
