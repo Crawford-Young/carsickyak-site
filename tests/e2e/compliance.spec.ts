@@ -103,3 +103,16 @@ test('the 404 page does not advertise any url as its own', async ({ page }) => {
 test('unknown paths return a real 404 status', async ({ request }) => {
   expect((await request.get('/definitely-not-a-real-page')).status()).toBe(404)
 })
+
+// Without the size, some apps show a small preview or none the first time.
+for (const route of STATIC_ROUTES) {
+  test(`${route} states the size and alt text of its sharing picture`, async ({ page }) => {
+    await page.goto(route)
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200')
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630')
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+      'content',
+      'CarsickYak, carsickyak.crawfordyoung.dev',
+    )
+  })
+}

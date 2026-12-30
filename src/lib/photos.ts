@@ -20,3 +20,21 @@ const HASHED_PHOTOS: Readonly<Record<string, StaticImageData>> = {
 export function hashedPhoto(src: string): StaticImageData | string {
   return HASHED_PHOTOS[src] ?? src
 }
+
+// Portrait once the camera's rotation is applied. The imports above report the
+// unrotated size, so this cannot be read off them.
+const PORTRAIT_PHOTOS: ReadonlySet<string> = new Set([
+  '/photos/cy-photo-misty-forest.jpeg',
+  '/photos/cy-photo-storm-light.jpeg',
+])
+
+/**
+ * `sizes` for the about page's 4:5 photo grid. A portrait photo fills its box
+ * by width, so it asks for the column exactly. object-cover crops a landscape
+ * photo's sides, so it keeps the wider slot.
+ */
+export function photoGridSizes(src: string): string {
+  return PORTRAIT_PHOTOS.has(src)
+    ? '(min-width: 768px) 229px, (min-width: 640px) 33vw, calc(100vw - 48px)'
+    : '(min-width: 640px) 33vw, 100vw'
+}

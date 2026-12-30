@@ -34,7 +34,7 @@ export function LiveBand({ status: initialStatus, latestVideo }: LiveBandProps):
   }, [])
 
   return (
-    <section className="mx-auto flex w-full max-w-5xl justify-center px-6 py-6">
+    <section className="px-page mx-auto flex w-full max-w-5xl justify-center py-6">
       <div className="bg-surface border-border/60 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border px-5 py-2.5 text-center text-sm">
         <LiveBadge status={status} />
         {status.live ? (

@@ -35,7 +35,7 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
   }
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-12">
+    <section className="px-page mx-auto w-full max-w-5xl py-12">
       <h2 className="font-serif text-2xl font-semibold tracking-tight">
         {copy.sections.yak2peakTeaser}
       </h2>
@@ -46,7 +46,7 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
         {doing ? (
           <Link
             href={YAK2PEAK_HREF}
-            className="bg-accent-subtle border-accent/30 hover:border-accent focus-visible:ring-ring rounded-lg border p-6 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:col-span-2"
+            className="bg-accent-subtle border-accent/30 hover:border-accent focus-visible:ring-ring p-page rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:col-span-2"
           >
             <p className="text-accent-text flex items-center gap-1.5 text-xs font-medium tracking-[0.2em] uppercase">
               <ArrowUp aria-hidden="true" className="size-4 flex-none" />
@@ -61,7 +61,7 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
         {latestDone ? (
           <Link
             href={YAK2PEAK_HREF}
-            className="border-border/60 hover:border-border focus-visible:ring-ring rounded-lg border p-6 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="border-border/60 hover:border-border focus-visible:ring-ring p-page rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <p className="text-muted-foreground text-xs font-medium tracking-[0.2em] uppercase">
               {copy.yak2peakTeaser.latestDone}
@@ -73,7 +73,7 @@ export function Yak2PeakTeaser({ ranks }: Yak2PeakTeaserProps): React.JSX.Elemen
         {nextQueued ? (
           <Link
             href={YAK2PEAK_HREF}
-            className="border-border/60 hover:border-border focus-visible:ring-ring rounded-lg border p-6 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="border-border/60 hover:border-border focus-visible:ring-ring p-page rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <p className="text-muted-foreground text-xs font-medium tracking-[0.2em] uppercase">
               {copy.yak2peakTeaser.queued}

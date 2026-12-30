@@ -11,7 +11,7 @@ const LOCKUP_HEIGHT_PX = 72
 export function Hero(): React.JSX.Element {
   return (
     <section className="flex flex-col">
-      <div className="relative flex min-h-[44vh] flex-col items-center justify-center gap-6 overflow-hidden px-6 py-14 text-center">
+      <div className="px-page relative flex min-h-[44vh] flex-col items-center justify-center gap-6 overflow-hidden py-14 text-center">
         <Image
           src={hashedPhoto(HERO_PHOTO)}
           alt=""
@@ -37,7 +37,7 @@ export function Hero(): React.JSX.Element {
           </h1>
         </div>
       </div>
-      <p className="text-muted-foreground mx-auto max-w-2xl px-6 py-6 text-center text-lg">
+      <p className="text-muted-foreground px-page mx-auto max-w-2xl py-6 text-center text-lg">
         {copy.hero.subline}
       </p>
     </section>
