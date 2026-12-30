@@ -14,8 +14,3 @@ allowBuilds:
   msw: true
   sharp: true
   unrs-resolver: false
-# Our own package skips the release-age cooldown. Dependabot updates with one,
-# and pnpm fails with ERR_PNPM_NO_MATURE_MATCHING_VERSION when the ui version
-# already in the lockfile is younger than that.
-minimumReleaseAgeExclude:
-  - '@crawfordyoung/ui'

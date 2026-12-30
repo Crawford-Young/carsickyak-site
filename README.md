@@ -28,6 +28,8 @@ cp .env.example .env.local   # then fill in real values (see below)
 just dev                     # http://localhost:3000
 ```
 
+Take a new `@crawfordyoung/ui` version only once it is at least three days old (`npm view @crawfordyoung/ui time`). Dependabot waits that long too, and all its updates fail while the locked version is younger.
+
 ### Environment variables
 
 All server vars are validated at startup by `src/env.ts`. See `.env.example` for the
